@@ -1,0 +1,23 @@
+name: CI Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tests
+        run: cargo test --all --locked || cargo test --all
+      - name: Build release
+        run: cargo build --release
+      - name: Exemple
+        run: cargo run --release -- example
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gopro_labs_qr-windows
+          path: target/release/gopro_labs_qr.exe
