@@ -1,0 +1,3894 @@
+{
+  "source": "rootfs usr/local/gopro/etc/chopes/settings.json (version 2.0, schema 4)",
+  "verified_for_hero7": false,
+  "note": "Version déduite du firmware extrait ; non confirmée comme celle de la HERO7 Black. tavarua/settings.json (v3.0) est un autre candidat.",
+  "settings": [
+    {
+      "mode": "video",
+      "path": "default_sub_mode",
+      "id": 1,
+      "display_name": "Default Video Sub Mode",
+      "options": [
+        {
+          "display_name": "Video",
+          "value": 0
+        },
+        {
+          "display_name": "Time Lapse Video",
+          "value": 1
+        },
+        {
+          "display_name": "Looping",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "current_sub_mode",
+      "id": 68,
+      "display_name": "Video Sub Mode",
+      "options": [
+        {
+          "display_name": "Video",
+          "value": 0
+        },
+        {
+          "display_name": "Time Lapse Video",
+          "value": 1
+        },
+        {
+          "display_name": "Looping",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "resolution",
+      "id": 2,
+      "display_name": "Resolution",
+      "options": [
+        {
+          "display_name": "4K",
+          "value": 1
+        },
+        {
+          "display_name": "4K 4:3",
+          "value": 18
+        },
+        {
+          "display_name": "2.7K",
+          "value": 4
+        },
+        {
+          "display_name": "2.7K 4:3",
+          "value": 6
+        },
+        {
+          "display_name": "1440",
+          "value": 7
+        },
+        {
+          "display_name": "1080",
+          "value": 9
+        },
+        {
+          "display_name": "720",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "fps",
+      "id": 3,
+      "display_name": "Frames Per Second",
+      "options": [
+        {
+          "display_name": "240",
+          "value": 0
+        },
+        {
+          "display_name": "200",
+          "value": 13
+        },
+        {
+          "display_name": "120",
+          "value": 1
+        },
+        {
+          "display_name": "100",
+          "value": 2
+        },
+        {
+          "display_name": "90",
+          "value": 3
+        },
+        {
+          "display_name": "80",
+          "value": 4
+        },
+        {
+          "display_name": "60",
+          "value": 5
+        },
+        {
+          "display_name": "50",
+          "value": 6
+        },
+        {
+          "display_name": "48",
+          "value": 7
+        },
+        {
+          "display_name": "30",
+          "value": 8
+        },
+        {
+          "display_name": "25",
+          "value": 9
+        },
+        {
+          "display_name": "24",
+          "value": 10
+        },
+        {
+          "display_name": "15",
+          "value": 11
+        },
+        {
+          "display_name": "12.5",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "fov",
+      "id": 4,
+      "display_name": "Field of View",
+      "options": [
+        {
+          "display_name": "Linear",
+          "value": 4
+        },
+        {
+          "display_name": "Wide",
+          "value": 0
+        },
+        {
+          "display_name": "Superview",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "timelapse_rate",
+      "id": 5,
+      "display_name": "Interval",
+      "options": [
+        {
+          "display_name": "0.5 Seconds",
+          "value": 0
+        },
+        {
+          "display_name": "1 Second",
+          "value": 1
+        },
+        {
+          "display_name": "2 Seconds",
+          "value": 2
+        },
+        {
+          "display_name": "5 Seconds",
+          "value": 3
+        },
+        {
+          "display_name": "10 Seconds",
+          "value": 4
+        },
+        {
+          "display_name": "30 Seconds",
+          "value": 5
+        },
+        {
+          "display_name": "60 Seconds",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "looping",
+      "id": 6,
+      "display_name": "Interval",
+      "options": [
+        {
+          "display_name": "Max",
+          "value": 0
+        },
+        {
+          "display_name": "5 Minutes",
+          "value": 1
+        },
+        {
+          "display_name": "20 Minutes",
+          "value": 2
+        },
+        {
+          "display_name": "60 Minutes",
+          "value": 3
+        },
+        {
+          "display_name": "120 Minutes",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "low_light",
+      "id": 8,
+      "display_name": "Low Light",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "eis",
+      "id": 78,
+      "display_name": "Video Stabilization",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune",
+      "id": 10,
+      "display_name": "Protune",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune_white_balance",
+      "id": 11,
+      "display_name": "White Balance",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "2300K",
+          "value": 8
+        },
+        {
+          "display_name": "2800K",
+          "value": 9
+        },
+        {
+          "display_name": "3200K",
+          "value": 10
+        },
+        {
+          "display_name": "4000K",
+          "value": 5
+        },
+        {
+          "display_name": "4500K",
+          "value": 11
+        },
+        {
+          "display_name": "5500K",
+          "value": 2
+        },
+        {
+          "display_name": "6000K",
+          "value": 7
+        },
+        {
+          "display_name": "6500K",
+          "value": 3
+        },
+        {
+          "display_name": "Native",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune_color",
+      "id": 12,
+      "display_name": "Color",
+      "options": [
+        {
+          "display_name": "GoPro",
+          "value": 0
+        },
+        {
+          "display_name": "Flat",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune_iso_min",
+      "id": 102,
+      "display_name": "ISO MIN",
+      "options": [
+        {
+          "display_name": "100",
+          "value": 8
+        },
+        {
+          "display_name": "200",
+          "value": 7
+        },
+        {
+          "display_name": "400",
+          "value": 2
+        },
+        {
+          "display_name": "800",
+          "value": 4
+        },
+        {
+          "display_name": "1600",
+          "value": 1
+        },
+        {
+          "display_name": "3200",
+          "value": 3
+        },
+        {
+          "display_name": "6400",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune_iso",
+      "id": 13,
+      "display_name": "ISO MAX",
+      "options": [
+        {
+          "display_name": "6400",
+          "value": 0
+        },
+        {
+          "display_name": "3200",
+          "value": 3
+        },
+        {
+          "display_name": "1600",
+          "value": 1
+        },
+        {
+          "display_name": "800",
+          "value": 4
+        },
+        {
+          "display_name": "400",
+          "value": 2
+        },
+        {
+          "display_name": "200",
+          "value": 7
+        },
+        {
+          "display_name": "100",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "exposure_time",
+      "id": 73,
+      "display_name": "Shutter",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "1/12.5",
+          "value": 1
+        },
+        {
+          "display_name": "1/15",
+          "value": 2
+        },
+        {
+          "display_name": "1/24",
+          "value": 3
+        },
+        {
+          "display_name": "1/25",
+          "value": 4
+        },
+        {
+          "display_name": "1/30",
+          "value": 5
+        },
+        {
+          "display_name": "1/48",
+          "value": 6
+        },
+        {
+          "display_name": "1/50",
+          "value": 7
+        },
+        {
+          "display_name": "1/60",
+          "value": 8
+        },
+        {
+          "display_name": "1/80",
+          "value": 9
+        },
+        {
+          "display_name": "1/90",
+          "value": 10
+        },
+        {
+          "display_name": "1/96",
+          "value": 11
+        },
+        {
+          "display_name": "1/100",
+          "value": 12
+        },
+        {
+          "display_name": "1/120",
+          "value": 13
+        },
+        {
+          "display_name": "1/160",
+          "value": 14
+        },
+        {
+          "display_name": "1/180",
+          "value": 15
+        },
+        {
+          "display_name": "1/192",
+          "value": 16
+        },
+        {
+          "display_name": "1/200",
+          "value": 17
+        },
+        {
+          "display_name": "1/240",
+          "value": 18
+        },
+        {
+          "display_name": "1/320",
+          "value": 19
+        },
+        {
+          "display_name": "1/360",
+          "value": 20
+        },
+        {
+          "display_name": "1/384",
+          "value": 25
+        },
+        {
+          "display_name": "1/400",
+          "value": 21
+        },
+        {
+          "display_name": "1/480",
+          "value": 22
+        },
+        {
+          "display_name": "1/640",
+          "value": 26
+        },
+        {
+          "display_name": "1/720",
+          "value": 27
+        },
+        {
+          "display_name": "1/800",
+          "value": 28
+        },
+        {
+          "display_name": "1/960",
+          "value": 23
+        },
+        {
+          "display_name": "1/1600",
+          "value": 29
+        },
+        {
+          "display_name": "1/1920",
+          "value": 24
+        },
+        {
+          "display_name": "1/3200",
+          "value": 30
+        },
+        {
+          "display_name": "1/3840",
+          "value": 31
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune_ev",
+      "id": 15,
+      "display_name": "EV Comp",
+      "options": [
+        {
+          "display_name": "-2.0",
+          "value": 8
+        },
+        {
+          "display_name": "-1.5",
+          "value": 7
+        },
+        {
+          "display_name": "-1.0",
+          "value": 6
+        },
+        {
+          "display_name": "-0.5",
+          "value": 5
+        },
+        {
+          "display_name": "0.0",
+          "value": 4
+        },
+        {
+          "display_name": "0.5",
+          "value": 3
+        },
+        {
+          "display_name": "1.0",
+          "value": 2
+        },
+        {
+          "display_name": "1.5",
+          "value": 1
+        },
+        {
+          "display_name": "2.0",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "protune_sharpness",
+      "id": 14,
+      "display_name": "Sharpness",
+      "options": [
+        {
+          "display_name": "High",
+          "value": 0
+        },
+        {
+          "display_name": "Medium",
+          "value": 1
+        },
+        {
+          "display_name": "Low",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "video",
+      "path": "no_audio",
+      "id": 96,
+      "display_name": "No Audio Track",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "audio",
+      "path": "option",
+      "id": 80,
+      "display_name": "Auto Audio Mode",
+      "options": [
+        {
+          "display_name": "Wind Only",
+          "value": 1
+        },
+        {
+          "display_name": "Stereo Only",
+          "value": 0
+        },
+        {
+          "display_name": "Auto",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "audio",
+      "path": "protune_option",
+      "id": 81,
+      "display_name": "Raw Audio Track",
+      "options": [
+        {
+          "display_name": "Off",
+          "value": 3
+        },
+        {
+          "display_name": "Low",
+          "value": 0
+        },
+        {
+          "display_name": "Medium",
+          "value": 1
+        },
+        {
+          "display_name": "High",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "default_sub_mode",
+      "id": 16,
+      "display_name": "Default Photo Sub Mode",
+      "options": [
+        {
+          "display_name": "Single",
+          "value": 0
+        },
+        {
+          "display_name": "Continuous",
+          "value": 1
+        },
+        {
+          "display_name": "Night",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "current_sub_mode",
+      "id": 69,
+      "display_name": "Photo Sub Mode",
+      "options": [
+        {
+          "display_name": "Single",
+          "value": 0
+        },
+        {
+          "display_name": "Continuous",
+          "value": 1
+        },
+        {
+          "display_name": "Night",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "resolution",
+      "id": 17,
+      "display_name": "FOV",
+      "options": [
+        {
+          "display_name": "Linear",
+          "value": 10
+        },
+        {
+          "display_name": "Wide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "exposure_time",
+      "id": 19,
+      "display_name": "Shutter",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "30 Seconds",
+          "value": 6
+        },
+        {
+          "display_name": "20 Seconds",
+          "value": 5
+        },
+        {
+          "display_name": "15 Seconds",
+          "value": 4
+        },
+        {
+          "display_name": "10 Seconds",
+          "value": 3
+        },
+        {
+          "display_name": "5 Seconds",
+          "value": 2
+        },
+        {
+          "display_name": "2 Seconds",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune",
+      "id": 21,
+      "display_name": "Protune",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_white_balance",
+      "id": 22,
+      "display_name": "White Balance",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "2300K",
+          "value": 8
+        },
+        {
+          "display_name": "2800K",
+          "value": 9
+        },
+        {
+          "display_name": "3200K",
+          "value": 10
+        },
+        {
+          "display_name": "4000K",
+          "value": 5
+        },
+        {
+          "display_name": "4500K",
+          "value": 11
+        },
+        {
+          "display_name": "5500K",
+          "value": 2
+        },
+        {
+          "display_name": "6000K",
+          "value": 7
+        },
+        {
+          "display_name": "6500K",
+          "value": 3
+        },
+        {
+          "display_name": "Native",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_color",
+      "id": 23,
+      "display_name": "Color",
+      "options": [
+        {
+          "display_name": "GoPro",
+          "value": 0
+        },
+        {
+          "display_name": "Flat",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_iso_min",
+      "id": 75,
+      "display_name": "ISO MIN",
+      "options": [
+        {
+          "display_name": "100",
+          "value": 3
+        },
+        {
+          "display_name": "200",
+          "value": 2
+        },
+        {
+          "display_name": "400",
+          "value": 1
+        },
+        {
+          "display_name": "800",
+          "value": 0
+        },
+        {
+          "display_name": "1600",
+          "value": 4
+        },
+        {
+          "display_name": "3200",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_iso",
+      "id": 24,
+      "display_name": "ISO MAX",
+      "options": [
+        {
+          "display_name": "3200",
+          "value": 5
+        },
+        {
+          "display_name": "1600",
+          "value": 4
+        },
+        {
+          "display_name": "800",
+          "value": 0
+        },
+        {
+          "display_name": "400",
+          "value": 1
+        },
+        {
+          "display_name": "200",
+          "value": 2
+        },
+        {
+          "display_name": "100",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_exposure_time",
+      "id": 97,
+      "display_name": "Shutter",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "1/125",
+          "value": 1
+        },
+        {
+          "display_name": "1/250",
+          "value": 2
+        },
+        {
+          "display_name": "1/500",
+          "value": 3
+        },
+        {
+          "display_name": "1/1000",
+          "value": 4
+        },
+        {
+          "display_name": "1/2000",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_ev",
+      "id": 26,
+      "display_name": "EV Comp",
+      "options": [
+        {
+          "display_name": "-2.0",
+          "value": 8
+        },
+        {
+          "display_name": "-1.5",
+          "value": 7
+        },
+        {
+          "display_name": "-1.0",
+          "value": 6
+        },
+        {
+          "display_name": "-0.5",
+          "value": 5
+        },
+        {
+          "display_name": "0.0",
+          "value": 4
+        },
+        {
+          "display_name": "0.5",
+          "value": 3
+        },
+        {
+          "display_name": "1.0",
+          "value": 2
+        },
+        {
+          "display_name": "1.5",
+          "value": 1
+        },
+        {
+          "display_name": "2.0",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "protune_sharpness",
+      "id": 25,
+      "display_name": "Sharpness",
+      "options": [
+        {
+          "display_name": "High",
+          "value": 0
+        },
+        {
+          "display_name": "Medium",
+          "value": 1
+        },
+        {
+          "display_name": "Low",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "single_hdr",
+      "id": 100,
+      "display_name": "HDR",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "single_raw",
+      "id": 82,
+      "display_name": "RAW",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "photo",
+      "path": "night_raw",
+      "id": 98,
+      "display_name": "RAW",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "default_sub_mode",
+      "id": 27,
+      "display_name": "Default Multi-Shot Sub Mode",
+      "options": [
+        {
+          "display_name": "Burst",
+          "value": 0
+        },
+        {
+          "display_name": "Time Lapse Photo",
+          "value": 1
+        },
+        {
+          "display_name": "Night Lapse",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "current_sub_mode",
+      "id": 70,
+      "display_name": "Multi-Shot Sub Mode",
+      "options": [
+        {
+          "display_name": "Burst",
+          "value": 0
+        },
+        {
+          "display_name": "Time Lapse Photo",
+          "value": 1
+        },
+        {
+          "display_name": "Night Lapse",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "exposure_time",
+      "id": 31,
+      "display_name": "Shutter",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "30 Seconds",
+          "value": 6
+        },
+        {
+          "display_name": "20 Seconds",
+          "value": 5
+        },
+        {
+          "display_name": "15 Seconds",
+          "value": 4
+        },
+        {
+          "display_name": "10 Seconds",
+          "value": 3
+        },
+        {
+          "display_name": "5 Seconds",
+          "value": 2
+        },
+        {
+          "display_name": "2 Seconds",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "burst_rate",
+      "id": 29,
+      "display_name": "Rate",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 9
+        },
+        {
+          "display_name": "30 Photos / 6 Seconds",
+          "value": 8
+        },
+        {
+          "display_name": "30 Photos / 3 Seconds",
+          "value": 7
+        },
+        {
+          "display_name": "30 Photos / 2 Seconds",
+          "value": 6
+        },
+        {
+          "display_name": "30 Photos / 1 Second",
+          "value": 5
+        },
+        {
+          "display_name": "10 Photos / 3 Seconds",
+          "value": 4
+        },
+        {
+          "display_name": "10 Photos / 2 Seconds",
+          "value": 3
+        },
+        {
+          "display_name": "10 Photos / 1 Second",
+          "value": 2
+        },
+        {
+          "display_name": "5 Photos / 1 Second",
+          "value": 1
+        },
+        {
+          "display_name": "3 Photos / 1 Second",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "timelapse_rate",
+      "id": 30,
+      "display_name": "Interval",
+      "options": [
+        {
+          "display_name": "1 Photo / 0.5 Sec",
+          "value": 0
+        },
+        {
+          "display_name": "1 Photo / 1 Sec",
+          "value": 1
+        },
+        {
+          "display_name": "1 Photo / 2 Sec",
+          "value": 2
+        },
+        {
+          "display_name": "1 Photo / 5 Sec",
+          "value": 5
+        },
+        {
+          "display_name": "1 Photo / 10 Sec",
+          "value": 10
+        },
+        {
+          "display_name": "1 Photo / 30 Sec",
+          "value": 30
+        },
+        {
+          "display_name": "1 Photo / 60 Sec",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "nightlapse_rate",
+      "id": 32,
+      "display_name": "Interval",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 3601
+        },
+        {
+          "display_name": "4 Seconds",
+          "value": 4
+        },
+        {
+          "display_name": "5 Seconds",
+          "value": 5
+        },
+        {
+          "display_name": "10 Seconds",
+          "value": 10
+        },
+        {
+          "display_name": "15 Seconds",
+          "value": 15
+        },
+        {
+          "display_name": "20 Seconds",
+          "value": 20
+        },
+        {
+          "display_name": "30 Seconds",
+          "value": 30
+        },
+        {
+          "display_name": "1 Minute",
+          "value": 60
+        },
+        {
+          "display_name": "2 Minutes",
+          "value": 120
+        },
+        {
+          "display_name": "5 Minutes",
+          "value": 300
+        },
+        {
+          "display_name": "30 Minutes",
+          "value": 1800
+        },
+        {
+          "display_name": "60 Minutes",
+          "value": 3600
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "resolution",
+      "id": 28,
+      "display_name": "FOV",
+      "options": [
+        {
+          "display_name": "Linear",
+          "value": 10
+        },
+        {
+          "display_name": "Wide",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune",
+      "id": 34,
+      "display_name": "Protune",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune_white_balance",
+      "id": 35,
+      "display_name": "White Balance",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "2300K",
+          "value": 8
+        },
+        {
+          "display_name": "2800K",
+          "value": 9
+        },
+        {
+          "display_name": "3200K",
+          "value": 10
+        },
+        {
+          "display_name": "4000K",
+          "value": 5
+        },
+        {
+          "display_name": "4500K",
+          "value": 11
+        },
+        {
+          "display_name": "5500K",
+          "value": 2
+        },
+        {
+          "display_name": "6000K",
+          "value": 7
+        },
+        {
+          "display_name": "6500K",
+          "value": 3
+        },
+        {
+          "display_name": "Native",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune_color",
+      "id": 36,
+      "display_name": "Color",
+      "options": [
+        {
+          "display_name": "GoPro",
+          "value": 0
+        },
+        {
+          "display_name": "Flat",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune_iso_min",
+      "id": 76,
+      "display_name": "ISO MIN",
+      "options": [
+        {
+          "display_name": "100",
+          "value": 3
+        },
+        {
+          "display_name": "200",
+          "value": 2
+        },
+        {
+          "display_name": "400",
+          "value": 1
+        },
+        {
+          "display_name": "800",
+          "value": 0
+        },
+        {
+          "display_name": "1600",
+          "value": 4
+        },
+        {
+          "display_name": "3200",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune_iso",
+      "id": 37,
+      "display_name": "ISO MAX",
+      "options": [
+        {
+          "display_name": "3200",
+          "value": 5
+        },
+        {
+          "display_name": "1600",
+          "value": 4
+        },
+        {
+          "display_name": "800",
+          "value": 0
+        },
+        {
+          "display_name": "400",
+          "value": 1
+        },
+        {
+          "display_name": "200",
+          "value": 2
+        },
+        {
+          "display_name": "100",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune_ev",
+      "id": 39,
+      "display_name": "EV Comp",
+      "options": [
+        {
+          "display_name": "-2.0",
+          "value": 8
+        },
+        {
+          "display_name": "-1.5",
+          "value": 7
+        },
+        {
+          "display_name": "-1.0",
+          "value": 6
+        },
+        {
+          "display_name": "-0.5",
+          "value": 5
+        },
+        {
+          "display_name": "0.0",
+          "value": 4
+        },
+        {
+          "display_name": "0.5",
+          "value": 3
+        },
+        {
+          "display_name": "1.0",
+          "value": 2
+        },
+        {
+          "display_name": "1.5",
+          "value": 1
+        },
+        {
+          "display_name": "2.0",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "protune_sharpness",
+      "id": 38,
+      "display_name": "Sharpness",
+      "options": [
+        {
+          "display_name": "High",
+          "value": 0
+        },
+        {
+          "display_name": "Medium",
+          "value": 1
+        },
+        {
+          "display_name": "Low",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "timelapse_raw",
+      "id": 94,
+      "display_name": "RAW",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "multi_shot",
+      "path": "nightlapse_raw",
+      "id": 99,
+      "display_name": "RAW",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "default_sub_mode",
+      "id": 40,
+      "display_name": "Default Broadcast Sub Mode",
+      "options": [
+        {
+          "display_name": "Record + Broadcast",
+          "value": 0
+        },
+        {
+          "display_name": "Broadcast",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "current_sub_mode",
+      "id": 71,
+      "display_name": "Sub Mode",
+      "options": [
+        {
+          "display_name": "Record + Broadcast",
+          "value": 0
+        },
+        {
+          "display_name": "Broadcast",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "resolution",
+      "id": 41,
+      "display_name": "Resolution",
+      "options": [
+        {
+          "display_name": "4K SuperView",
+          "value": 2
+        },
+        {
+          "display_name": "4K",
+          "value": 1
+        },
+        {
+          "display_name": "2.7K SuperView",
+          "value": 5
+        },
+        {
+          "display_name": "2.7K",
+          "value": 4
+        },
+        {
+          "display_name": "2.7K 4:3",
+          "value": 6
+        },
+        {
+          "display_name": "1440",
+          "value": 7
+        },
+        {
+          "display_name": "1080 SuperView",
+          "value": 8
+        },
+        {
+          "display_name": "1080",
+          "value": 9
+        },
+        {
+          "display_name": "960",
+          "value": 10
+        },
+        {
+          "display_name": "720 SuperView",
+          "value": 11
+        },
+        {
+          "display_name": "720",
+          "value": 12
+        },
+        {
+          "display_name": "WVGA",
+          "value": 13
+        },
+        {
+          "display_name": "2.7K 1:1",
+          "value": 14
+        },
+        {
+          "display_name": "1.5K 1:1",
+          "value": 15
+        },
+        {
+          "display_name": "Pano 1:1",
+          "value": 16
+        },
+        {
+          "display_name": "480",
+          "value": 17
+        },
+        {
+          "display_name": "4K 4:3",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "fps",
+      "id": 42,
+      "display_name": "Frames Per Second",
+      "options": [
+        {
+          "display_name": "240",
+          "value": 0
+        },
+        {
+          "display_name": "200",
+          "value": 13
+        },
+        {
+          "display_name": "120",
+          "value": 1
+        },
+        {
+          "display_name": "100",
+          "value": 2
+        },
+        {
+          "display_name": "90",
+          "value": 3
+        },
+        {
+          "display_name": "80",
+          "value": 4
+        },
+        {
+          "display_name": "60",
+          "value": 5
+        },
+        {
+          "display_name": "50",
+          "value": 6
+        },
+        {
+          "display_name": "48",
+          "value": 7
+        },
+        {
+          "display_name": "30",
+          "value": 8
+        },
+        {
+          "display_name": "25",
+          "value": 9
+        },
+        {
+          "display_name": "24",
+          "value": 10
+        },
+        {
+          "display_name": "15",
+          "value": 11
+        },
+        {
+          "display_name": "12.5",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "fov",
+      "id": 43,
+      "display_name": "Field of View",
+      "options": [
+        {
+          "display_name": "Wide",
+          "value": 0
+        },
+        {
+          "display_name": "Medium",
+          "value": 1
+        },
+        {
+          "display_name": "Narrow",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "record_resolution",
+      "id": 44,
+      "display_name": "BNR Resolution",
+      "options": [
+        {
+          "display_name": "4K SuperView",
+          "value": 2
+        },
+        {
+          "display_name": "4K",
+          "value": 1
+        },
+        {
+          "display_name": "2.7K SuperView",
+          "value": 5
+        },
+        {
+          "display_name": "2.7K",
+          "value": 4
+        },
+        {
+          "display_name": "2.7K 4:3",
+          "value": 6
+        },
+        {
+          "display_name": "1440",
+          "value": 7
+        },
+        {
+          "display_name": "1080 SuperView",
+          "value": 8
+        },
+        {
+          "display_name": "1080",
+          "value": 9
+        },
+        {
+          "display_name": "960",
+          "value": 10
+        },
+        {
+          "display_name": "720 SuperView",
+          "value": 11
+        },
+        {
+          "display_name": "720",
+          "value": 12
+        },
+        {
+          "display_name": "WVGA",
+          "value": 13
+        },
+        {
+          "display_name": "2.7K 1:1",
+          "value": 14
+        },
+        {
+          "display_name": "1.5K 1:1",
+          "value": 15
+        },
+        {
+          "display_name": "Pano 1:1",
+          "value": 16
+        },
+        {
+          "display_name": "480",
+          "value": 17
+        },
+        {
+          "display_name": "4K 4:3",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "record_fps",
+      "id": 45,
+      "display_name": "BNR Frames Per Second",
+      "options": [
+        {
+          "display_name": "240",
+          "value": 0
+        },
+        {
+          "display_name": "200",
+          "value": 13
+        },
+        {
+          "display_name": "120",
+          "value": 1
+        },
+        {
+          "display_name": "100",
+          "value": 2
+        },
+        {
+          "display_name": "90",
+          "value": 3
+        },
+        {
+          "display_name": "80",
+          "value": 4
+        },
+        {
+          "display_name": "60",
+          "value": 5
+        },
+        {
+          "display_name": "50",
+          "value": 6
+        },
+        {
+          "display_name": "48",
+          "value": 7
+        },
+        {
+          "display_name": "30",
+          "value": 8
+        },
+        {
+          "display_name": "25",
+          "value": 9
+        },
+        {
+          "display_name": "24",
+          "value": 10
+        },
+        {
+          "display_name": "15",
+          "value": 11
+        },
+        {
+          "display_name": "12.5",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "record_fov",
+      "id": 46,
+      "display_name": "BNR Field of View",
+      "options": [
+        {
+          "display_name": "Wide",
+          "value": 0
+        },
+        {
+          "display_name": "Medium",
+          "value": 1
+        },
+        {
+          "display_name": "Narrow",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "privacy",
+      "id": 48,
+      "display_name": "Privacy",
+      "options": [
+        {
+          "display_name": "Ask",
+          "value": 0
+        },
+        {
+          "display_name": "Public",
+          "value": 1
+        },
+        {
+          "display_name": "Hidden",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "gop_size",
+      "id": 65,
+      "display_name": "GOP Size",
+      "options": [
+        {
+          "display_name": "Default",
+          "value": 0
+        },
+        {
+          "display_name": "3",
+          "value": 3
+        },
+        {
+          "display_name": "4",
+          "value": 4
+        },
+        {
+          "display_name": "8",
+          "value": 8
+        },
+        {
+          "display_name": "15",
+          "value": 15
+        },
+        {
+          "display_name": "30",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "idr_interval",
+      "id": 66,
+      "display_name": "IDR Interval",
+      "options": [
+        {
+          "display_name": "Default",
+          "value": 0
+        },
+        {
+          "display_name": "1",
+          "value": 1
+        },
+        {
+          "display_name": "2",
+          "value": 2
+        },
+        {
+          "display_name": "4",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "bit_rate",
+      "id": 67,
+      "display_name": "Bit Rate",
+      "options": [
+        {
+          "display_name": "250 Kbps",
+          "value": 250000
+        },
+        {
+          "display_name": "400 Kbps",
+          "value": 400000
+        },
+        {
+          "display_name": "600 Kbps",
+          "value": 600000
+        },
+        {
+          "display_name": "700 Kbps",
+          "value": 700000
+        },
+        {
+          "display_name": "800 Kbps",
+          "value": 800000
+        },
+        {
+          "display_name": "1 Mbps",
+          "value": 1000000
+        },
+        {
+          "display_name": "1.2 Mbps",
+          "value": 1200000
+        },
+        {
+          "display_name": "1.6 Mbps",
+          "value": 1600000
+        },
+        {
+          "display_name": "2 Mbps",
+          "value": 2000000
+        },
+        {
+          "display_name": "2.4 Mbps",
+          "value": 2400000
+        },
+        {
+          "display_name": "2.5 Mbps",
+          "value": 2500000
+        },
+        {
+          "display_name": "4 Mbps",
+          "value": 4000000
+        }
+      ]
+    },
+    {
+      "mode": "broadcast",
+      "path": "window_size",
+      "id": 47,
+      "display_name": "Window Size",
+      "options": [
+        {
+          "display_name": "Default",
+          "value": 0
+        },
+        {
+          "display_name": "240",
+          "value": 1
+        },
+        {
+          "display_name": "240 3:4 Subsample",
+          "value": 2
+        },
+        {
+          "display_name": "240 1:2 Subsample",
+          "value": 3
+        },
+        {
+          "display_name": "480",
+          "value": 4
+        },
+        {
+          "display_name": "480 3:4 Subsample",
+          "value": 5
+        },
+        {
+          "display_name": "480 1:2 Subsample",
+          "value": 6
+        },
+        {
+          "display_name": "720",
+          "value": 7
+        },
+        {
+          "display_name": "720 3:4 Subsample",
+          "value": 8
+        },
+        {
+          "display_name": "720 1:2 Subsample",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "lcd_sleep",
+      "id": 51,
+      "display_name": "Screensaver",
+      "options": [
+        {
+          "display_name": "1 MIN",
+          "value": 1
+        },
+        {
+          "display_name": "2 MIN",
+          "value": 2
+        },
+        {
+          "display_name": "3 MIN",
+          "value": 3
+        },
+        {
+          "display_name": "NEVER",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "orientation",
+      "id": 52,
+      "display_name": "Auto-Rotation",
+      "options": [
+        {
+          "display_name": "Auto",
+          "value": 0
+        },
+        {
+          "display_name": "Up",
+          "value": 1
+        },
+        {
+          "display_name": "Down",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "default_app_mode_flat",
+      "id": 89,
+      "display_name": "Default Mode",
+      "options": [
+        {
+          "display_name": "Video",
+          "value": 12
+        },
+        {
+          "display_name": "Looping",
+          "value": 15
+        },
+        {
+          "display_name": "Single Photo",
+          "value": 16
+        },
+        {
+          "display_name": "Photo",
+          "value": 17
+        },
+        {
+          "display_name": "Night Photo",
+          "value": 18
+        },
+        {
+          "display_name": "Burst Photo",
+          "value": 19
+        },
+        {
+          "display_name": "Time Lapse Video",
+          "value": 13
+        },
+        {
+          "display_name": "Time Lapse Photo",
+          "value": 20
+        },
+        {
+          "display_name": "Night Lapse Photo",
+          "value": 21
+        },
+        {
+          "display_name": "Video Mode",
+          "value": 0
+        },
+        {
+          "display_name": "Photo Mode",
+          "value": 1
+        },
+        {
+          "display_name": "Multi-shot Mode",
+          "value": 2
+        },
+        {
+          "display_name": "Broadcast Mode",
+          "value": 3
+        },
+        {
+          "display_name": "Playback",
+          "value": 4
+        },
+        {
+          "display_name": "Setup",
+          "value": 5
+        },
+        {
+          "display_name": "FW Update",
+          "value": 6
+        },
+        {
+          "display_name": "USB MTP",
+          "value": 7
+        },
+        {
+          "display_name": "SOS",
+          "value": 8
+        },
+        {
+          "display_name": "MEdit",
+          "value": 9
+        },
+        {
+          "display_name": "Calibration",
+          "value": 10
+        },
+        {
+          "display_name": "Direct Offload",
+          "value": 11
+        },
+        {
+          "display_name": "Video + Photo",
+          "value": 14
+        },
+        {
+          "display_name": "Broadcast Record",
+          "value": 22
+        },
+        {
+          "display_name": "Broadcast",
+          "value": 23
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "current_flat_mode",
+      "id": 92,
+      "display_name": "Current Flat Mode",
+      "options": [
+        {
+          "display_name": "Video",
+          "value": 12
+        },
+        {
+          "display_name": "Looping",
+          "value": 15
+        },
+        {
+          "display_name": "Single Photo",
+          "value": 16
+        },
+        {
+          "display_name": "Photo",
+          "value": 17
+        },
+        {
+          "display_name": "Night Photo",
+          "value": 18
+        },
+        {
+          "display_name": "Burst Photo",
+          "value": 19
+        },
+        {
+          "display_name": "Time Lapse Video",
+          "value": 13
+        },
+        {
+          "display_name": "Time Lapse Photo",
+          "value": 20
+        },
+        {
+          "display_name": "Night Lapse Photo",
+          "value": 21
+        },
+        {
+          "display_name": "Video Mode",
+          "value": 0
+        },
+        {
+          "display_name": "Photo Mode",
+          "value": 1
+        },
+        {
+          "display_name": "Multi-shot Mode",
+          "value": 2
+        },
+        {
+          "display_name": "Broadcast Mode",
+          "value": 3
+        },
+        {
+          "display_name": "Playback",
+          "value": 4
+        },
+        {
+          "display_name": "Setup",
+          "value": 5
+        },
+        {
+          "display_name": "FW Update",
+          "value": 6
+        },
+        {
+          "display_name": "USB MTP",
+          "value": 7
+        },
+        {
+          "display_name": "SOS",
+          "value": 8
+        },
+        {
+          "display_name": "MEdit",
+          "value": 9
+        },
+        {
+          "display_name": "Calibration",
+          "value": 10
+        },
+        {
+          "display_name": "Direct Offload",
+          "value": 11
+        },
+        {
+          "display_name": "Video + Photo",
+          "value": 14
+        },
+        {
+          "display_name": "Broadcast Record",
+          "value": 22
+        },
+        {
+          "display_name": "Broadcast",
+          "value": 23
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "quick_capture",
+      "id": 54,
+      "display_name": "Quick Capture",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "led_v2",
+      "id": 91,
+      "display_name": "LED",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 2
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        },
+        {
+          "display_name": "Front OFF",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "gps",
+      "id": 83,
+      "display_name": "GPS",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "language",
+      "id": 84,
+      "display_name": "Language",
+      "options": [
+        {
+          "display_name": "English",
+          "value": 0
+        },
+        {
+          "display_name": "Chinese",
+          "value": 1
+        },
+        {
+          "display_name": "German",
+          "value": 2
+        },
+        {
+          "display_name": "Italian",
+          "value": 3
+        },
+        {
+          "display_name": "Spanish",
+          "value": 4
+        },
+        {
+          "display_name": "Japanese",
+          "value": 5
+        },
+        {
+          "display_name": "French",
+          "value": 6
+        },
+        {
+          "display_name": "Korean",
+          "value": 7
+        },
+        {
+          "display_name": "Portuguese",
+          "value": 8
+        },
+        {
+          "display_name": "Russian",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "voice_control_language",
+      "id": 85,
+      "display_name": "Voice Control Language",
+      "options": [
+        {
+          "display_name": "English - US",
+          "value": 0
+        },
+        {
+          "display_name": "English - UK",
+          "value": 1
+        },
+        {
+          "display_name": "English - AUS",
+          "value": 2
+        },
+        {
+          "display_name": "German",
+          "value": 3
+        },
+        {
+          "display_name": "French",
+          "value": 4
+        },
+        {
+          "display_name": "Italian",
+          "value": 5
+        },
+        {
+          "display_name": "Spanish",
+          "value": 6
+        },
+        {
+          "display_name": "Spanish - NA",
+          "value": 7
+        },
+        {
+          "display_name": "Chinese",
+          "value": 8
+        },
+        {
+          "display_name": "Japanese",
+          "value": 9
+        },
+        {
+          "display_name": "Korean",
+          "value": 10
+        },
+        {
+          "display_name": "Portuguese",
+          "value": 11
+        },
+        {
+          "display_name": "Russian",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "local_voice_control",
+      "id": 86,
+      "display_name": "Voice Control Enable",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "lcd_brightness_v2",
+      "id": 88,
+      "display_name": "LCD Brightness",
+      "options": [
+        {
+          "display_name": "10%",
+          "value": 10
+        },
+        {
+          "display_name": "20%",
+          "value": 20
+        },
+        {
+          "display_name": "30%",
+          "value": 30
+        },
+        {
+          "display_name": "40%",
+          "value": 40
+        },
+        {
+          "display_name": "50%",
+          "value": 50
+        },
+        {
+          "display_name": "60%",
+          "value": 60
+        },
+        {
+          "display_name": "70%",
+          "value": 70
+        },
+        {
+          "display_name": "80%",
+          "value": 80
+        },
+        {
+          "display_name": "90%",
+          "value": 90
+        },
+        {
+          "display_name": "100%",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "beep_volume_v2",
+      "id": 87,
+      "display_name": "Beeps",
+      "options": [
+        {
+          "display_name": "High",
+          "value": 100
+        },
+        {
+          "display_name": "Medium",
+          "value": 70
+        },
+        {
+          "display_name": "Low",
+          "value": 40
+        },
+        {
+          "display_name": "Mute",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "video_format",
+      "id": 57,
+      "display_name": "Video Format",
+      "options": [
+        {
+          "display_name": "NTSC",
+          "value": 0
+        },
+        {
+          "display_name": "PAL",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "auto_power_down",
+      "id": 59,
+      "display_name": "Auto Off",
+      "options": [
+        {
+          "display_name": "5 MIN",
+          "value": 4
+        },
+        {
+          "display_name": "15 MIN",
+          "value": 6
+        },
+        {
+          "display_name": "30 MIN",
+          "value": 7
+        },
+        {
+          "display_name": "NEVER",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "stream_gop_size",
+      "id": 60,
+      "display_name": "Secondary Stream GOP Size",
+      "options": [
+        {
+          "display_name": "Default",
+          "value": 0
+        },
+        {
+          "display_name": "3",
+          "value": 3
+        },
+        {
+          "display_name": "4",
+          "value": 4
+        },
+        {
+          "display_name": "8",
+          "value": 8
+        },
+        {
+          "display_name": "15",
+          "value": 15
+        },
+        {
+          "display_name": "30",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "stream_idr_interval",
+      "id": 61,
+      "display_name": "Secondary Stream IDR Interval",
+      "options": [
+        {
+          "display_name": "Default",
+          "value": 0
+        },
+        {
+          "display_name": "1",
+          "value": 1
+        },
+        {
+          "display_name": "2",
+          "value": 2
+        },
+        {
+          "display_name": "4",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "stream_bit_rate",
+      "id": 62,
+      "display_name": "Secondary Stream Bit Rate",
+      "options": [
+        {
+          "display_name": "250 Kbps",
+          "value": 250000
+        },
+        {
+          "display_name": "400 Kbps",
+          "value": 400000
+        },
+        {
+          "display_name": "600 Kbps",
+          "value": 600000
+        },
+        {
+          "display_name": "700 Kbps",
+          "value": 700000
+        },
+        {
+          "display_name": "800 Kbps",
+          "value": 800000
+        },
+        {
+          "display_name": "1 Mbps",
+          "value": 1000000
+        },
+        {
+          "display_name": "1.2 Mbps",
+          "value": 1200000
+        },
+        {
+          "display_name": "1.6 Mbps",
+          "value": 1600000
+        },
+        {
+          "display_name": "2 Mbps",
+          "value": 2000000
+        },
+        {
+          "display_name": "2.4 Mbps",
+          "value": 2400000
+        },
+        {
+          "display_name": "2.5 Mbps",
+          "value": 2500000
+        },
+        {
+          "display_name": "4 Mbps",
+          "value": 4000000
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "stream_window_size",
+      "id": 64,
+      "display_name": "Secondary Stream Window Size",
+      "options": [
+        {
+          "display_name": "Default",
+          "value": 0
+        },
+        {
+          "display_name": "240",
+          "value": 1
+        },
+        {
+          "display_name": "240 3:4 Subsample",
+          "value": 2
+        },
+        {
+          "display_name": "240 1:2 Subsample",
+          "value": 3
+        },
+        {
+          "display_name": "480",
+          "value": 4
+        },
+        {
+          "display_name": "480 3:4 Subsample",
+          "value": 5
+        },
+        {
+          "display_name": "480 1:2 Subsample",
+          "value": 6
+        },
+        {
+          "display_name": "720",
+          "value": 7
+        },
+        {
+          "display_name": "720 3:4 Subsample",
+          "value": 8
+        },
+        {
+          "display_name": "720 1:2 Subsample",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "acc_mic_mode",
+      "id": 95,
+      "display_name": "Audio Input",
+      "options": [
+        {
+          "display_name": "None",
+          "value": 0
+        },
+        {
+          "display_name": "Standard Mic",
+          "value": 1
+        },
+        {
+          "display_name": "Standard Mic+",
+          "value": 2
+        },
+        {
+          "display_name": "Powered Mic",
+          "value": 3
+        },
+        {
+          "display_name": "Powered Mic+",
+          "value": 4
+        },
+        {
+          "display_name": "Line In",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "auto_screen_lock",
+      "id": 103,
+      "display_name": "Auto Lock",
+      "options": [
+        {
+          "display_name": "On",
+          "value": 5
+        },
+        {
+          "display_name": "Off",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "mode": "setup",
+      "path": "wake_on_voice",
+      "id": 104,
+      "display_name": "Wake On Voice",
+      "options": [
+        {
+          "display_name": "ON",
+          "value": 1
+        },
+        {
+          "display_name": "OFF",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "key": "GPCAMERA_SHUTTER",
+      "display_name": "Start or stop capture",
+      "url": "/command/shutter",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MODE",
+      "display_name": "Set Mode",
+      "url": "/command/mode",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SUBMODE",
+      "display_name": "Set Mode and Sub-Mode",
+      "url": "/command/sub_mode",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_POWER_ID",
+      "display_name": "Power Off Camera",
+      "url": "/command/system/sleep",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_FWUPDATE_DOWNLOAD_FILE",
+      "display_name": "Perform FW Update File Download",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_FWUPDATE_DOWNLOAD_START",
+      "display_name": "Notify start FW Update File Download",
+      "url": "/command/fwupdate/download/start",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_FWUPDATE_DOWNLOAD_DONE",
+      "display_name": "Notify completion of FW Update File Download",
+      "url": "/command/fwupdate/download/done",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_FWUPDATE_DOWNLOAD_CANCEL",
+      "display_name": "Cancel FW Update File Download",
+      "url": "/command/fwupdate/download/cancel",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_FACTORY_RESET",
+      "display_name": "Reset to Factory Defaults",
+      "url": "/command/system/factory/reset",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SLEEP",
+      "display_name": "Power Saving Sleep Mode",
+      "url": "/command/system/sleep",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_USE_CURRENT_WIRELESS_REMOTE_ID",
+      "display_name": "Use with Current Wi-Fi Remote",
+      "url": "/setting/63/2",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_USE_NEW_WIRELESS_REMOTE_ID",
+      "display_name": "Use with New Wi-Fi Remote",
+      "url": "/command/wireless/rc/pair",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CANCEL_PAIR_WIRELESS_REMOTE_ID",
+      "display_name": "Cancel pairing of new Wi-Fi Remote",
+      "url": "/command/wireless/rc/pair/cancel",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CANCEL_PAIR_WIRELESS_ID",
+      "display_name": "Cancel pairing if already paired",
+      "url": "/command/wireless/pair/cancel",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_VIDEO_PROTUNE_RESET_TO_DEFAULT",
+      "display_name": "Reset Protune",
+      "url": "/command/video/protune/reset",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MULTISHOT_PROTUNE_RESET_TO_DEFAULT",
+      "display_name": "Reset Protune",
+      "url": "/command/multi_shot/protune/reset",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_PHOTO_PROTUNE_RESET_TO_DEFAULT",
+      "display_name": "Reset Protune",
+      "url": "/command/photo/protune/reset",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SET_DATE_AND_TIME_ID",
+      "display_name": "Set Date and Time",
+      "url": "/command/setup/date_time",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_DELETE_LAST_FILE_ID",
+      "display_name": "Delete Last File",
+      "url": "/command/storage/delete/last",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_DELETE_ALL_FILES_ID",
+      "display_name": "Delete All Files from SD Card",
+      "url": "/command/storage/delete/all",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_DELETE_FILE_ID",
+      "display_name": "Delete File",
+      "url": "/command/storage/delete",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_DELETE_FILE_GROUP",
+      "display_name": "Delete File Group",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_LOCATE_ID",
+      "display_name": "Locate Camera",
+      "url": "/command/system/locate",
+      "widget_type": "toggle",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_NAME_ID",
+      "display_name": "Name",
+      "url": "/command/wireless/ap/ssid",
+      "widget_type": "text",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_AP_CONTROL",
+      "display_name": "Control Wi-Fi AP",
+      "url": "/command/wireless/ap/control",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_INFO_VERSION_ID",
+      "display_name": "Version",
+      "url": "camera_version",
+      "widget_type": "readonly",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_VERSION_ID",
+      "display_name": "Version",
+      "url": "bacpac_version",
+      "widget_type": "readonly",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_BATTERY_LEVEL_ID",
+      "display_name": "Battery Level",
+      "url": "camera_battery",
+      "widget_type": "readonly",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SDCARD_CAPACITY_ID",
+      "display_name": "SD Card Capacity",
+      "url": "sd_card",
+      "widget_type": "child",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_TAG_MOMENT",
+      "display_name": "Tag Moment",
+      "url": "/command/storage/tag_moment",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_RC_PAIR",
+      "display_name": "Pair with Known RC",
+      "url": "/command/rc/pair",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SSID_SCAN",
+      "display_name": "Start Wi-Fi SSID Scan",
+      "url": "/command/wireless/ssid/scan",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SSID_LIST",
+      "display_name": "Wi-Fi SSID Scan Results",
+      "url": "/command/wireless/ssid/list",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SSID_SELECT",
+      "display_name": "Connect to Wi-Fi SSID",
+      "url": "/command/wireless/ssid/select",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SSID_DELETE",
+      "display_name": "Delete Wi-Fi SSID from Known List",
+      "url": "/command/wireless/ssid/delete",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SSID_SAVE",
+      "display_name": "Save Wi-Fi SSID to Known List",
+      "url": "/command/wireless/ssid/save",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_ANALYTICS_FILE_GET",
+      "display_name": "Acquire the analytics file as an octet-stream",
+      "url": "/gp/gpControl/analytics/get",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_ANALYTICS_FILE_CLEAR",
+      "display_name": "Remove analytics file and clear analytics log",
+      "url": "/gp/gpControl/analytics/clear",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_METADATA",
+      "display_name": "Supports extraction of metadata from a particular media file",
+      "url": "/gp/gpMediaMetadata",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_INFO",
+      "display_name": "Get the camera info",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_PREVIEW_ENABLED",
+      "display_name": "Camera preview feature",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_PREVIEW",
+      "display_name": "Camera preview",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_PREVIEW_V2",
+      "display_name": "Camera preview v2",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_PREVIEW_LEGACY",
+      "display_name": "Camera preview",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CHANGE_SETTING",
+      "display_name": "Change a setting",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_GENERIC",
+      "display_name": "Generic command",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_LIST",
+      "display_name": "Supports listing of media on SD card",
+      "url": "/gp/gpMediaList",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_GET_WIFI_CONFIG",
+      "display_name": "Get wifi configuration",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SET_WIFI_CONFIG_V2",
+      "display_name": "Set wifi SSID",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_LIST_V4",
+      "display_name": "Supports listing of media on SD card.  Includes metadata session files.",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_DELETE_FILE_ID_V3",
+      "display_name": "Delete File",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SESSION_LIST",
+      "display_name": "Listing of session files on SD card",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_METADATA_V4",
+      "display_name": "Supports extraction of additional metadata",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_METADATA_V5",
+      "display_name": "Supports extraction of additional metadata",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_GET_GLOBAL_GPMF",
+      "display_name": "Get global GPMF for a media",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_EXPOSURE_SELECT_SET",
+      "display_name": "Set a new value for Exposure Select",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_EXPOSURE_SELECT_RESET",
+      "display_name": "Set Exposure Select back to default value",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_PREVIEW_V3",
+      "display_name": "Camera preview v3",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_HILIGHT_ADD_VIDEO_PLAYBACK_MOMENT",
+      "display_name": "HiLight moment during a video playback",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_HILIGHT_REMOVE_VIDEO_PLAYBACK_MOMENT",
+      "display_name": "Remove HiLight moment during a video playback",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_HILIGHT_ADD_PHOTO_MOMENT",
+      "display_name": "HiLight moment for a photo",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_HILIGHT_REMOVE_PHOTO_MOMENT",
+      "display_name": "Remove HiLight moment for a photo",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_WIRELESS_PAIRING_COMPLETE",
+      "display_name": "Sets the camera's connection setup state to success or failed",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_WIRELESS_SELECT_BAND",
+      "display_name": "Sets the camera's Wifi band to 2.4GHz or 5GHz",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_PAIRING_AVAILABLE",
+      "display_name": "Get the pairing availability status",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_SET_PAIRING_PHASE",
+      "display_name": "Enter or exit pairing phase",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_SET_AUTOCONNECT",
+      "display_name": "Set the auto-connect state of the camera",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_GET_AUTOCONNECT",
+      "display_name": "Get the auto-connect state of the camera",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_SCAN",
+      "display_name": "Scan for sensors",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_GET_SCAN_RESULTS",
+      "display_name": "Get the scan result",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_PAIR_START",
+      "display_name": "Pair the sensor",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_PAIR_STOP",
+      "display_name": "Stop pairing of the sensor",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_GET_PAIR_STATUS",
+      "display_name": "Get the sensor pairing status",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_WHITELIST",
+      "display_name": "Get the whitelist of sensors",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_WHITELIST_DEVICE_INFO",
+      "display_name": "Get the whitelist info for a single sensor",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_WHITELIST_CONFIGURE",
+      "display_name": "Configure a whitelisted sensor",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SENSOR_WHITELIST_REMOVE",
+      "display_name": "Remove a sensor from the whitelist",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_GET_CAPABILITIES",
+      "display_name": "List the available features of the network",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_START_AP_SCAN",
+      "display_name": "Start scanning for APs",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_GET_AP_LIST",
+      "display_name": "Get the list of APs found in a scan",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_CONNECT_EXISTING_AP",
+      "display_name": "Connect to an AP, assuming camera already knows the credentials",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_CONNECT_NEW_AP",
+      "display_name": "Connect to an AP and provide camera with credentials",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_NETWORK_DELETE_AP",
+      "display_name": "Delete this APs credentials from camera's known list of APs",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CROSS_CLIENT_GET_CLIENT_ID",
+      "display_name": "Request client identifer from GoPro device",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CROSS_CLIENT_SET_AUTH_CODE",
+      "display_name": "Sets the authorization code on the GoPro device",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CROSS_CLIENT_GET_ASSOCIATION_STATE",
+      "display_name": "Retrieves whether the GoPro device is associated",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_CROSS_CLIENT_SET_ASSOCIATION_STATE",
+      "display_name": "Notifies whether the GoPro device should be associated",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_OFFLOAD_ENABLE",
+      "display_name": "Enabled media offload mode on GoPro device",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_OFFLOAD_GET_STATUS",
+      "display_name": "Retrieves media offload status from GoPro device",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_SELECTIVE_OFFLOAD",
+      "display_name": "Indicates that the camera supports selective offload",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi",
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_ANALYTICS_SET_CLIENT_INFO",
+      "display_name": "Set the client app info for analytics",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_SDCARD_GET_ID",
+      "display_name": "Get SDCard's unique identifier",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MOBILE_OFFLOAD_NEW_MEDIA_FLAG_CLEAR",
+      "display_name": "Clear the new media flag",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi",
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MOBILE_OFFLOAD_GET_STATE",
+      "display_name": "Get the mobile offload state",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi",
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MOBILE_OFFLOAD_START",
+      "display_name": "Notifies the camera that mobile offload started",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi",
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MOBILE_OFFLOAD_POWER_ON_START",
+      "display_name": "Notifies the camera that mobile offload started from a powered off state",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi",
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MOBILE_OFFLOAD_STOP",
+      "display_name": "Notifies the camera that mobile offload stopped",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi",
+        "ble"
+      ]
+    },
+    {
+      "key": "GPCAMERA_APP_POWER_ON_START",
+      "display_name": "Notifies the camera that an app powered it on",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "ble",
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_BEACON_SET",
+      "display_name": "Set the camera's beacon advertising information",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_BEACON_GET",
+      "display_name": "Get the camera's beacon advertising information",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_BEACON_ENABLE",
+      "display_name": "Toggle camera's beaconing",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_DIGITAL_ZOOM_SET",
+      "display_name": "Change digital zoom config",
+      "url": "/command/digital_zoom",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_GET_AUDIO_TRACK",
+      "display_name": "Get the audio track from video",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    },
+    {
+      "key": "GPCAMERA_MEDIA_GET_TELEMETRY_TRACK",
+      "display_name": "Get the telemetry track from video",
+      "url": "",
+      "widget_type": "button",
+      "deprecated": false,
+      "network_types": [
+        "wifi"
+      ]
+    }
+  ]
+}
