@@ -5,6 +5,27 @@
 // présenter et enregistrer.
 use eframe::egui;
 use gopro_labs_qr::{catalog::Catalog, labs::Payload, qr};
+use std::io::Write;
+
+/// Journal de débogage : %APPDATA%\gopro_labs_qr\gui.log (Windows) ou temp.
+fn log_path() -> std::path::PathBuf {
+    if let Ok(appdata) = std::env::var("APPDATA") {
+        let dir = std::path::Path::new(&appdata).join("gopro_labs_qr");
+        let _ = std::fs::create_dir_all(&dir);
+        return dir.join("gui.log");
+    }
+    std::env::temp_dir().join("gopro_labs_qr_gui.log")
+}
+
+fn log(msg: &str) {
+    if let Ok(mut f) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log_path())
+    {
+        let _ = writeln!(f, "{msg}");
+    }
+}
 
 /// État de l'application GUI.
 struct App {
@@ -298,9 +319,9 @@ impl eframe::App for App {
                     ui.heading("Composer un payload");
                     ui.horizontal(|ui| {
                         ui.label("Mode");
-                        ui.text_edit_singleline(&mut self.mode);
+                        ui.text_edit_singleline(&mut self.mode).on_hover_text("V, P, T, TW…");
                         ui.label("Rés.");
-                        ui.text_edit_singleline(&mut self.res);
+                        ui.text_edit_singleline(&mut self.res).on_hover_text("4, 4T, 1080…");
                     });
                     ui.horizontal(|ui| {
                         ui.label("FPS");
@@ -388,11 +409,41 @@ impl eframe::App for App {
 }
 
 fn main() -> eframe::Result<()> {
+    log("=== démarrage gopro_labs_qr_gui ===");
+    // Hook de panique : journalise le backtrace avant que la fenêtre meurt.
+    std::panic::set_hook(Box::new(|info| {
+        let msg = format!("PANIC: {info}");
+        log(&msg);
+        eprintln!("{msg}");
+    }));
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([960.0, 680.0])
             .with_title("GoPro Labs QR — HERO7 Black"),
         ..Default::default()
     };
-    eframe::run_native("GoPro Labs QR", options, Box::new(|_cc| Ok(Box::<App>::default())))
+    let result = eframe::run_native(
+        "GoPro Labs QR",
+        options,
+        Box::new(|_cc| Ok(Box::<App>::default())),
+    );
+    if let Err(e) = &result {
+        let msg = format!("ERREUR DE DÉMARRAGE: {e:?}");
+        log(&msg);
+        // Boîte de dialogue native pour que l'erreur soit visible en double-clic.
+        if let Ok(_) = std::process::Command::new("powershell")
+            .args([
+                "-Command",
+                &format!(
+                    "[System.Reflection.Assembly]::LoadWithPartialName('System.Windows.Forms') | Out-Null; [System.Windows.Forms.MessageBox]::Show('{}', 'GoPro Labs QR')",
+                    msg.replace('\'', "''")
+                ),
+            ])
+            .status()
+        {
+            // best effort
+        }
+    }
+    result
 }
