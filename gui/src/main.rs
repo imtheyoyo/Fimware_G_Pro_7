@@ -7,14 +7,17 @@ use eframe::egui;
 use gopro_labs_qr::{catalog::Catalog, labs::Payload, qr};
 use std::io::Write;
 
-/// Journal de débogage : %APPDATA%\gopro_labs_qr\gui.log (Windows) ou temp.
+/// Dossier de l'exécutable (version portable : tout vit à côté du .exe).
+fn exe_dir() -> std::path::PathBuf {
+    std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+        .unwrap_or_else(|| std::path::PathBuf::from("."))
+}
+
+/// Journal de débogage : <dossier du programme>\gui.log
 fn log_path() -> std::path::PathBuf {
-    if let Ok(appdata) = std::env::var("APPDATA") {
-        let dir = std::path::Path::new(&appdata).join("gopro_labs_qr");
-        let _ = std::fs::create_dir_all(&dir);
-        return dir.join("gui.log");
-    }
-    std::env::temp_dir().join("gopro_labs_qr_gui.log")
+    exe_dir().join("gui.log")
 }
 
 fn log(msg: &str) {
@@ -195,6 +198,7 @@ impl App {
             return;
         }
         match rfd::FileDialog::new()
+            .set_directory(exe_dir())
             .set_file_name(&format!("labs_{}.svg", self.qr_content))
             .save_file()
         {
@@ -212,6 +216,7 @@ impl App {
             return;
         }
         match rfd::FileDialog::new()
+            .set_directory(exe_dir())
             .set_file_name(&format!("labs_{}.png", self.qr_content))
             .save_file()
         {
@@ -409,6 +414,10 @@ impl eframe::App for App {
 }
 
 fn main() -> eframe::Result<()> {
+    // Version portable : le répertoire de travail est celui de l'exécutable.
+    if let Ok(_) = std::env::set_current_dir(exe_dir()) {
+        log("cwd initialisé sur le dossier du programme");
+    }
     log("=== démarrage gopro_labs_qr_gui ===");
     // Hook de panique : journalise le backtrace avant que la fenêtre meurt.
     std::panic::set_hook(Box::new(|info| {
@@ -421,6 +430,8 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([960.0, 680.0])
             .with_title("GoPro Labs QR — HERO7 Black"),
+        // Version portable : l'état egui est persisté à côté de l'exécutable.
+        persistence_path: Some(exe_dir().join("gui_state.json")),
         ..Default::default()
     };
     let result = eframe::run_native(
