@@ -30,9 +30,35 @@ impl Catalog {
         serde_json::from_str(include_str!("../data/labs_catalog.json"))
     }
 
+    /// Charge le catalogue v2.0 (chopes) extrait du firmware.
+    pub fn embedded_v2() -> Result<Self, serde_json::Error> {
+        serde_json::from_str(include_str!("../data/labs_catalog_v2.json"))
+    }
+
+    /// Charge le catalogue v3.0 (tavarua) extrait du firmware.
+    pub fn embedded_v3() -> Result<Self, serde_json::Error> {
+        serde_json::from_str(include_str!("../data/labs_catalog_v3.json"))
+    }
+
     pub fn find(&self, mode: &str, path: &str) -> Option<&Setting> {
         self.settings
             .iter()
             .find(|s| s.mode == mode && s.path == path)
+    }
+}
+
+/// Les deux catalogues v2.0 (chopes) et v3.0 (tavarua) côte à côte.
+#[derive(Debug)]
+pub struct DualCatalog {
+    pub v2: Catalog,
+    pub v3: Catalog,
+}
+
+impl DualCatalog {
+    pub fn load() -> Result<Self, serde_json::Error> {
+        Ok(DualCatalog {
+            v2: Catalog::embedded_v2()?,
+            v3: Catalog::embedded_v3()?,
+        })
     }
 }

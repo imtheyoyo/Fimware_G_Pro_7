@@ -1,9 +1,44 @@
 use gopro_labs_qr::{catalog::Catalog, labs::Payload, qr};
-use std::{env, fs, process::ExitCode};
+use std::{collections::BTreeMap, env, fs, process::ExitCode};
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     match args.get(1).map(String::as_str) {
+        // Comparaison des deux catalogues firmware (v2.0 chopes vs v3.0 tavarua).
+        Some("diff") => {
+            let dual = match gopro_labs_qr::catalog::DualCatalog::load() {
+                Ok(d) => d,
+                Err(e) => {
+                    eprintln!("catalogues invalides : {e}");
+                    return ExitCode::FAILURE;
+                }
+            };
+            println!("v2 (chopes) = {} settings | v3 (tavarua) = {} settings",
+                dual.v2.settings.len(), dual.v3.settings.len());
+            // Clé : (mode, path, id) -> présence dans v2 / v3
+            let mut map: BTreeMap<(String, String, i64), (bool, bool)> = BTreeMap::new();
+            for (cat, is_v3) in [(&dual.v2, false), (&dual.v3, true)] {
+                for s in &cat.settings {
+                    let key = (s.mode.clone(), s.path.clone(), s.id);
+                    let entry = map.entry(key).or_insert((false, false));
+                    if is_v3 { entry.1 = true; } else { entry.0 = true; }
+                }
+            }
+            let (mut commun, mut v2_only, mut v3_only) = (0, 0, 0);
+            for ((mode, path, id), (in_v2, in_v3)) in &map {
+                let tag = match (in_v2, in_v3) {
+                    (true, true) => { commun += 1; "commun" }
+                    (true, false) => { v2_only += 1; "v2 UNIQUEMENT" }
+                    (false, true) => { v3_only += 1; "v3 UNIQUEMENT" }
+                    _ => "?",
+                };
+                if args.len() > 2 && args[2] == "-v" {
+                    println!("[{mode}/{path} id {id}] {tag}");
+                }
+            }
+            println!("résumé : {commun} communs, {v2_only} v2-only, {v3_only} v3-only (utiliser 'diff -v' pour le détail)");
+            ExitCode::SUCCESS
+        }
         Some("list") => {
             let cat = match Catalog::embedded() {
                 Ok(c) => c,
