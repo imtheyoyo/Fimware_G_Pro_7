@@ -1,4 +1,4 @@
-use gopro_labs_qr::{catalog::Catalog, qr};
+use gopro_labs_qr::{catalog::Catalog, labs::Payload, qr};
 use std::{env, fs, process::ExitCode};
 
 fn main() -> ExitCode {
@@ -12,9 +12,15 @@ fn main() -> ExitCode {
                     return ExitCode::FAILURE;
                 }
             };
-            println!("Source : {} (vérifié HERO7 : {})", cat.source, cat.verified_for_hero7);
+            println!(
+                "Source : {} (vérifié HERO7 : {})",
+                cat.source, cat.verified_for_hero7
+            );
             for s in &cat.settings {
-                println!("[{}] {} (id {}) — {}", s.mode, s.path, s.id, s.display_name);
+                println!(
+                    "[{}] {} (id {}) — {}",
+                    s.mode, s.path, s.id, s.display_name
+                );
             }
             ExitCode::SUCCESS
         }
@@ -35,13 +41,78 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         },
-        // Exemple documenté : vidéo 4K, 60 fps, EV -0.5.
-        Some("example") => {
-            use gopro_labs_qr::labs::{Mode, Payload};
-            match Payload::new().mode(Mode::Video).and_then(|p| p.resolution("r4"))
-                .and_then(|p| p.fps(60)).and_then(|p| p.ev(-0.5)) {
+        // Mode interactif : compose un payload Labs à partir d'options CLI.
+        Some("make") => {
+            let mut payload = Payload::new();
+            let mut mode = "V";
+            let mut res: &str = "4";
+            let mut fps: u32 = 60;
+            let mut ev: f32 = 0.0;
+            let mut i = 2;
+            while i < args.len() {
+                match args[i].as_str() {
+                    "--mode" => {
+                        i += 1;
+                        if let Some(m) = args.get(i) {
+                            mode = m;
+                        }
+                    }
+                    "--res" => {
+                        i += 1;
+                        if let Some(r) = args.get(i) {
+                            res = r;
+                        }
+                    }
+                    "--fps" => {
+                        i += 1;
+                        if let Some(f) = args.get(i).and_then(|s| s.parse().ok()) {
+                            fps = f;
+                        }
+                    }
+                    "--ev" => {
+                        i += 1;
+                        if let Some(e) = args.get(i).and_then(|s| s.parse().ok()) {
+                            ev = e;
+                        }
+                    }
+                    "--extra" => {
+                        i += 1;
+                        if let Some(x) = args.get(i) {
+                            payload = match payload.push(x) {
+                                Ok(p) => p,
+                                Err(_) => {
+                                    eprintln!("extra invalide");
+                                    return ExitCode::FAILURE;
+                                }
+                            };
+                        }
+                    }
+                    other => {
+                        eprintln!("option inconnue : {other}");
+                        return ExitCode::FAILURE;
+                    }
+                }
+                i += 1;
+            }
+            let built = payload
+                .mode(mode)
+                .and_then(|p| p.resolution(res))
+                .and_then(|p| p.fps(fps))
+                .and_then(|p| p.ev(ev));
+            match built {
                 Ok(p) => {
-                    println!("{}", p.build());
+                    let s = p.build();
+                    println!("payload : {s}");
+                    match qr::to_svg(&s, 10, 4) {
+                        Ok(svg) => {
+                            let out = format!("labs_{s}.svg");
+                            match fs::write(&out, svg) {
+                                Ok(()) => println!("QR écrit dans {out}"),
+                                Err(e) => eprintln!("écriture impossible : {e}"),
+                            }
+                        }
+                        Err(e) => eprintln!("{e}"),
+                    }
                     ExitCode::SUCCESS
                 }
                 Err(e) => {
@@ -51,7 +122,7 @@ fn main() -> ExitCode {
             }
         }
         _ => {
-            eprintln!("usage : gopro_labs_qr list | gopro_labs_qr raw <contenu> <sortie.svg>");
+            eprintln!("usage : gopro_labs_qr list | raw <contenu> <sortie.svg> | make [--mode V] [--res 4] [--fps 60] [--ev -0.5] [--extra '!S']");
             ExitCode::FAILURE
         }
     }

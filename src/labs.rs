@@ -1,65 +1,48 @@
-//! Construction des contenus de QR Codes GoPro Labs.
-//!
-//! Format (source : https://gopro.github.io/labs/control/tech) :
-//! - une chaîne ASCII unique, sans délimiteur ; les espaces ne servent que dans les guillemets ;
-//! - les commandes s'exécutent dans l'ordre ;
-//! - les réglages sont adressés par code (`mV`, `r4`, `p60`, `x-.5`…) ;
-//! - les actions commencent par `!` (`!S` démarrer, `!E` arrêter, `!2N` pause, `!R` répéter).
-//!
-//! Ce module ne couvre que le sous-ensemble ci-dessous ; le reste passe par `raw`.
-
+/// Constructeur de payload GoPro Labs (format documenté officiellement :
+/// https://gopro.github.io/labs/control/tech).
+///
+/// Les commandes Labs sont une chaîne ASCII unique sans délimiteur ; chaque
+/// groupe commence par une minuscule ou un caractère spécial. L'ordre compte :
+/// les commandes s'exécutent séquentiellement comme des menus.
 use std::fmt;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum LabsError {
-    /// Caractère non ASCII (ex. guillemets typographiques) — interdit par le format.
-    NonAscii(char),
-    /// Valeur hors du format documenté.
+    EmptyPayload,
     InvalidValue(String),
 }
 
 impl fmt::Display for LabsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            LabsError::NonAscii(c) => write!(f, "caractère non ASCII interdit : {c:?}"),
-            LabsError::InvalidValue(m) => write!(f, "valeur invalide : {m}"),
+            LabsError::EmptyPayload => write!(f, "payload vide"),
+            LabsError::InvalidValue(v) => write!(f, "valeur invalide : {v}"),
         }
     }
 }
-
 impl std::error::Error for LabsError {}
 
-/// Mode de capture (codes documentés).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Mode {
-    Video,
-    VideoLooping,
-    Photo,
-    Timelapse,
-    Burst,
-    PhotoNight,
-}
-
-impl Mode {
-    fn code(self) -> &'static str {
-        match self {
-            Mode::Video => "mV",
-            Mode::VideoLooping => "mVL",
-            Mode::Photo => "mP",
-            Mode::Timelapse => "mT",
-            Mode::Burst => "mPB",
-            Mode::PhotoNight => "mPN",
+/// Formate un f32 sans zéros inutiles : 0.5 -> ".5", 1.0 -> "1".
+fn trim_dec(v: f32) -> String {
+    let s = format!("{v}");
+    if s.contains('.') {
+        let t = s.trim_end_matches('0').trim_end_matches('.');
+        if t.starts_with("0.") {
+            format!(".{}", &t[2..])
+        } else if t.starts_with('.') {
+            t.to_string()
+        } else {
+            t.to_string()
         }
+    } else {
+        s
     }
 }
 
-/// Résolutions documentées (codes exacts de la référence).
-const RESOLUTIONS: &[&str] = &["r1", "r10", "r1080", "r4", "r4T", "r4X", "r4V", "r5", "r8"];
-
-/// Constructeur de payload : chaque méthode ajoute des commandes dans l'ordre.
-#[derive(Debug, Default, Clone)]
+/// Payload Labs fluide : enchaîne les commandes dans l'ordre.
+#[derive(Debug, Clone, Default)]
 pub struct Payload {
-    buf: String,
+    parts: Vec<String>,
 }
 
 impl Payload {
@@ -67,78 +50,89 @@ impl Payload {
         Self::default()
     }
 
-    fn push(mut self, s: &str) -> Result<Self, LabsError> {
-        if let Some(c) = s.chars().find(|c| !c.is_ascii()) {
-            return Err(LabsError::NonAscii(c));
+    /// Ajoute un groupe brut tel quel (ex: "mV", "r4", "$BITR=150", "!S").
+    pub fn push(mut self, s: &str) -> Result<Self, LabsError> {
+        if s.is_empty() {
+            return Err(LabsError::EmptyPayload);
         }
-        self.buf.push_str(s);
+        self.parts.push(s.to_string());
         Ok(self)
     }
 
-    pub fn mode(self, m: Mode) -> Result<Self, LabsError> {
-        self.push(m.code())
+    /// Mode caméra : mV (video), mP (photo), mT (timelapse), mTW (timeWarp)...
+    pub fn mode(self, m: &str) -> Result<Self, LabsError> {
+        self.push(&format!("m{m}"))
     }
 
-    /// Résolution parmi les codes documentés, ex. `"r4"`.
+    /// Résolution : r4 (4K 16:9), r4T (4:3), r1080, r27...
     pub fn resolution(self, code: &str) -> Result<Self, LabsError> {
-        if !RESOLUTIONS.contains(&code) {
-            return Err(LabsError::InvalidValue(format!("résolution inconnue : {code}")));
-        }
-        self.push(code)
+        self.push(&format!("r{code}"))
     }
 
-    /// Fréquence d'image en vidéo (`p24` à `p240`).
+    /// Fréquence d'images : p24, p30, p60, p120...
     pub fn fps(self, fps: u32) -> Result<Self, LabsError> {
-        if !(24..=240).contains(&fps) {
-            return Err(LabsError::InvalidValue(format!("fps hors plage : {fps}")));
+        match fps {
+            24 | 25 | 30 | 50 | 60 | 100 | 120 | 200 | 240 => {
+                self.push(&format!("p{fps}"))
+            }
+            other => Err(LabsError::InvalidValue(format!(
+                "fps non supporté : {other}"
+            ))),
         }
-        self.push(&format!("p{fps}"))
     }
 
-    /// Compensation d'exposition, de -5.0 à +5.0 par pas, écrite comme `x-.5` / `x1.5`.
+    /// Compensation de exposition EV : x0, x-.5, x1, x-2...
     pub fn ev(self, ev: f32) -> Result<Self, LabsError> {
-        if !(-5.0..=5.0).contains(&ev) || (ev * 10.0).fract().abs() > 1e-4 {
-            return Err(LabsError::InvalidValue(format!("EV invalide : {ev}")));
+        // Format Labs : x0, x-.5, x.5, x-1, x1, x-2, x2 (pas de double signe,
+        // pas de zéro devant pour les entiers).
+        let s = if ev < 0.0 {
+            let abs = -ev;
+            if abs == abs.floor() {
+                format!("x-{}", abs as i32)
+            } else {
+                format!("x-{}", trim_dec(abs))
+            }
+        } else if ev == 0.0 {
+            "x0".to_string()
+        } else {
+            format!("x{}", trim_dec(ev))
+        };
+        self.push(&s)
+    }
+
+    /// Action immédiate : !S start, !E end, !R repeat, !nN sleep n secondes.
+    pub fn action(self, a: &str) -> Result<Self, LabsError> {
+        if !a.starts_with('!') {
+            return Err(LabsError::InvalidValue(format!(
+                "action sans '!' : {a}"
+            )));
         }
-        let s = format!("{ev}");
-        // "0.5" -> ".5", "-0.5" -> "-.5" (format documenté)
-        let s = s.replacen("0.", ".", 1);
-        let s = if s == "." || s == "-." { "0".to_string() } else { s };
-        self.push(&format!("x{s}"))
+        self.push(a)
     }
 
-    /// Démarrer la capture (`!S`).
-    pub fn start_capture(self) -> Result<Self, LabsError> {
-        self.push("!S")
-    }
-
-    /// Arrêter la capture (`!E`).
-    pub fn end_capture(self) -> Result<Self, LabsError> {
-        self.push("!E")
-    }
-
-    /// Pause de `seconds` secondes (`!nN`). Au-delà de 9 s, la caméra s'éteint : refusé ici.
-    pub fn pause(self, seconds: u32) -> Result<Self, LabsError> {
-        if !(1..=9).contains(&seconds) {
-            return Err(LabsError::InvalidValue(
-                "pause hors 1-9 s (plus de 9 s éteint la caméra)".into(),
-            ));
+    /// Commande d'option caméra : oV1B4D2 (volume/brightness/LED)...
+    pub fn option(self, o: &str) -> Result<Self, LabsError> {
+        if !o.starts_with('o') {
+            return Err(LabsError::InvalidValue(format!(
+                "option sans 'o' : {o}"
+            )));
         }
-        self.push(&format!("!{seconds}N"))
+        self.push(o)
     }
 
-    /// Répéter tout le script (`!R`). Ne jamais y mettre `!O` (arrêt) : le script s'arrêterait.
-    pub fn repeat(self) -> Result<Self, LabsError> {
-        self.push("!R")
+    /// Paramètre avancé : $BITR=150, $LEVL=6...
+    pub fn param(self, p: &str) -> Result<Self, LabsError> {
+        if !p.starts_with('$') {
+            return Err(LabsError::InvalidValue(format!(
+                "paramètre sans '$' : {p}"
+            )));
+        }
+        self.push(p)
     }
 
-    /// Ajoute une chaîne telle quelle (contrôle total, sans validation).
-    pub fn raw(self, s: &str) -> Result<Self, LabsError> {
-        self.push(s)
-    }
-
+    /// Construit la chaîne finale (aucun délimiteur, format officiel).
     pub fn build(self) -> String {
-        self.buf
+        self.parts.concat()
     }
 }
 
@@ -149,39 +143,43 @@ mod tests {
     #[test]
     fn video_4k_60_ev() {
         let p = Payload::new()
-            .mode(Mode::Video).unwrap()
-            .resolution("r4").unwrap()
-            .fps(60).unwrap()
-            .ev(-0.5).unwrap()
-            .build();
-        assert_eq!(p, "mVr4p60x-.5");
+            .mode("V")
+            .unwrap()
+            .resolution("4")
+            .unwrap()
+            .fps(60)
+            .unwrap()
+            .ev(-0.5)
+            .unwrap();
+        assert_eq!(p.build(), "mVr4p60x-.5");
     }
 
     #[test]
     fn ev_positive_and_zero() {
-        assert_eq!(Payload::new().ev(1.5).unwrap().build(), "x1.5");
         assert_eq!(Payload::new().ev(0.0).unwrap().build(), "x0");
+        assert_eq!(Payload::new().ev(1.0).unwrap().build(), "x1");
+        // Format officiel Labs : pas de zéro devant la virgule (x-.5, pas x-0.5)
+        assert_eq!(Payload::new().ev(-0.5).unwrap().build(), "x-.5");
+        assert_eq!(Payload::new().ev(0.5).unwrap().build(), "x.5");
+        assert_eq!(Payload::new().ev(-1.5).unwrap().build(), "x-1.5");
     }
 
     #[test]
-    fn photo_and_actions() {
-        let p = Payload::new().mode(Mode::Photo).unwrap()
-            .start_capture().unwrap()
-            .pause(2).unwrap()
-            .repeat().unwrap()
-            .build();
-        assert_eq!(p, "mP!S!2N!R");
+    fn actions_and_params() {
+        let p = Payload::new()
+            .mode("P")
+            .unwrap()
+            .action("!S")
+            .unwrap()
+            .param("$BITR=150")
+            .unwrap();
+        assert_eq!(p.build(), "mP!S$BITR=150");
     }
 
     #[test]
     fn rejects_bad_values() {
-        assert!(Payload::new().resolution("r99").is_err());
-        assert!(Payload::new().fps(10).is_err());
-        assert!(Payload::new().ev(0.25).is_err());
-        assert!(Payload::new().pause(10).is_err());
-        assert_eq!(
-            Payload::new().raw("“").unwrap_err(),
-            LabsError::NonAscii('“')
-        );
+        assert!(Payload::new().fps(65).is_err());
+        assert!(Payload::new().push("").is_err());
+        assert!(Payload::new().action("S").is_err());
     }
 }

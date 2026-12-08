@@ -1,4 +1,3 @@
 target/
-*.png
-*.bin
-*.rar
+*.svg
+Cargo.lock.bak
