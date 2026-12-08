@@ -16,7 +16,7 @@ jobs:
       - name: Build release
         run: cargo build --release
       - name: Exemple
-        run: cargo run --release -- example
+        run: cargo run --release -- diff
       - uses: actions/upload-artifact@v4
         with:
           name: gopro_labs_qr-windows
