@@ -7,27 +7,25 @@ on:
 
 jobs:
   build:
-    strategy:
-      matrix:
-        include:
-          - target: windows-latest
-            crate: gopro_labs_qr
-          - target: windows-latest
-            crate: gopro_labs_qr_gui
-    runs-on: ${{ matrix.target }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Tests
-        run: cargo test --locked || cargo test
-        working-directory: ${{ matrix.crate }}
-      - name: Build release
+      - name: Tests CLI
+        run: cargo test --bin gopro_labs_qr
+      - name: Tests GUI
+        working-directory: gui
+        run: cargo test
+      - name: Build release CLI
         run: cargo build --release
-        working-directory: ${{ matrix.crate }}
+      - name: Build release GUI
+        working-directory: gui
+        run: cargo build --release
       - name: Exemple
-        if: matrix.crate == 'gopro_labs_qr'
         run: cargo run --release -- diff
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.crate }}-windows
-          path: ${{ matrix.crate }}/target/release/*.exe
+          name: gopro_labs_qr-windows
+          path: |
+            target/release/gopro_labs_qr.exe
+            gui/target/release/gopro_labs_qr_gui.exe
