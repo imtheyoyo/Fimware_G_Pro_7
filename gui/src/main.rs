@@ -308,7 +308,7 @@ impl App {
         }
         match rfd::FileDialog::new()
             .set_directory(datas_dir())
-            .set_file_name(&format!("labs_{}.svg", self.qr_content))
+            .set_file_name(format!("labs_{}.svg", self.qr_content))
             .save_file()
         {
             Some(path) => match std::fs::write(&path, &self.qr_svg) {
@@ -326,7 +326,7 @@ impl App {
         }
         match rfd::FileDialog::new()
             .set_directory(datas_dir())
-            .set_file_name(&format!("labs_{}.png", self.qr_content))
+            .set_file_name(format!("labs_{}.png", self.qr_content))
             .save_file()
         {
             Some(path) => match write_png(&self.qr_content, &path) {
@@ -655,7 +655,7 @@ fn main() -> eframe::Result<()> {
         eprintln!("{msg}");
     }));
     // Version portable : le répertoire de travail est datas\ (côté exécutable).
-    if let Ok(_) = std::env::set_current_dir(datas_dir()) {
+    if std::env::set_current_dir(datas_dir()).is_ok() {
         log("cwd initialisé sur datas\\");
     }
     log("=== démarrage gopro_labs_qr_gui ===");
@@ -677,7 +677,7 @@ fn main() -> eframe::Result<()> {
         let msg = format!("ERREUR DE DÉMARRAGE: {e:?}");
         log(&msg);
         // Boîte de dialogue native pour que l'erreur soit visible en double-clic.
-        if let Ok(_) = std::process::Command::new("powershell")
+        let _ = std::process::Command::new("powershell")
             .args([
                 "-Command",
                 &format!(
@@ -685,10 +685,7 @@ fn main() -> eframe::Result<()> {
                     msg.replace('\'', "''")
                 ),
             ])
-            .status()
-        {
-            // best effort
-        }
+            .status();
     }
     result
 }
