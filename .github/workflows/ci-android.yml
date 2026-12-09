@@ -26,8 +26,9 @@ jobs:
       - name: Build APK
         working-directory: android
         run: |
-          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
           echo "=== exit code: $? ==="
+          find android/app/build/outputs -name "*.apk" -ls 2>/dev/null || echo "AUCUN APK TROUVÉ"
       - name: Upload build log on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -38,4 +39,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gopro_labs_qr-android
-          path: android/app/build/outputs/apk/release/*.apk
+          path: android/app/build/outputs/apk/debug/*.apk
