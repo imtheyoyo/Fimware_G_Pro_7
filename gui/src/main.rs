@@ -15,9 +15,17 @@ fn exe_dir() -> std::path::PathBuf {
         .unwrap_or_else(|| std::path::PathBuf::from("."))
 }
 
-/// Journal de débogage : <dossier du programme>\gui.log
+/// Sous-dossier "datas" du programme : logs, state, QR exportés.
+/// Créé au démarrage ; tout ce que le programme écrit vit ici.
+fn datas_dir() -> std::path::PathBuf {
+    let d = exe_dir().join("datas");
+    let _ = std::fs::create_dir_all(&d);
+    d
+}
+
+/// Journal de débogage : <dossier du programme>\datas\gui.log
 fn log_path() -> std::path::PathBuf {
-    exe_dir().join("gui.log")
+    datas_dir().join("gui.log")
 }
 
 fn log(msg: &str) {
@@ -198,7 +206,7 @@ impl App {
             return;
         }
         match rfd::FileDialog::new()
-            .set_directory(exe_dir())
+            .set_directory(datas_dir())
             .set_file_name(&format!("labs_{}.svg", self.qr_content))
             .save_file()
         {
@@ -216,7 +224,7 @@ impl App {
             return;
         }
         match rfd::FileDialog::new()
-            .set_directory(exe_dir())
+            .set_directory(datas_dir())
             .set_file_name(&format!("labs_{}.png", self.qr_content))
             .save_file()
         {
@@ -414,24 +422,24 @@ impl eframe::App for App {
 }
 
 fn main() -> eframe::Result<()> {
-    // Version portable : le répertoire de travail est celui de l'exécutable.
-    if let Ok(_) = std::env::set_current_dir(exe_dir()) {
-        log("cwd initialisé sur le dossier du programme");
-    }
-    log("=== démarrage gopro_labs_qr_gui ===");
-    // Hook de panique : journalise le backtrace avant que la fenêtre meurt.
+    // Hook de panique installé dès le début : tout panic est journalisé dans datas\gui.log.
     std::panic::set_hook(Box::new(|info| {
         let msg = format!("PANIC: {info}");
         log(&msg);
         eprintln!("{msg}");
     }));
+    // Version portable : le répertoire de travail est datas\ (côté exécutable).
+    if let Ok(_) = std::env::set_current_dir(datas_dir()) {
+        log("cwd initialisé sur datas\\");
+    }
+    log("=== démarrage gopro_labs_qr_gui ===");
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([960.0, 680.0])
             .with_title("GoPro Labs QR — HERO7 Black"),
-        // Version portable : l'état egui est persisté à côté de l'exécutable.
-        persistence_path: Some(exe_dir().join("gui_state.json")),
+        // Version portable : l'état egui est persisté dans datas\ à côté de l'exécutable.
+        persistence_path: Some(datas_dir().join("gui_state.json")),
         ..Default::default()
     };
     let result = eframe::run_native(
