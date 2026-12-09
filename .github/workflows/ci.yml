@@ -28,4 +28,4 @@ jobs:
           name: gopro_labs_qr-windows
           path: |
             target/release/gopro_labs_qr.exe
-            gui/target/release/gopro_labs_qr_gui.exe
+            target/release/gopro_labs_qr_gui.exe
