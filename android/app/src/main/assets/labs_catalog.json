@@ -1,0 +1,326 @@
+{
+ "source": "GoPro Labs command language (gopro.github.io/labs/control/tech) + settings.json firmware 1.90.71",
+ "verified_for_hero7": false,
+ "settings": [
+  {
+   "mode": "video",
+   "path": "mode",
+   "id": 1,
+   "display_name": "Mode",
+   "options": [
+    {
+     "name": "Video",
+     "value": "mV"
+    },
+    {
+     "name": "Video Looping",
+     "value": "mVL"
+    },
+    {
+     "name": "Photo",
+     "value": "mP"
+    },
+    {
+     "name": "Timelapse Video",
+     "value": "mT"
+    },
+    {
+     "name": "Timelapse Photo",
+     "value": "mTP"
+    },
+    {
+     "name": "TimeWarp",
+     "value": "mTW"
+    },
+    {
+     "name": "Photo Burst",
+     "value": "mPB"
+    },
+    {
+     "name": "Photo Night",
+     "value": "mPN"
+    },
+    {
+     "name": "Night-Lapse Video",
+     "value": "mNL"
+    },
+    {
+     "name": "Night-Lapse Photo",
+     "value": "mNP"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "resolution",
+   "id": 2,
+   "display_name": "Resolution",
+   "options": [
+    {
+     "name": "1080p",
+     "value": "r1080"
+    },
+    {
+     "name": "2.7K",
+     "value": "r27"
+    },
+    {
+     "name": "4K",
+     "value": "r4"
+    },
+    {
+     "name": "4K 4:3",
+     "value": "r4T"
+    },
+    {
+     "name": "5K",
+     "value": "r5"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "fps",
+   "id": 3,
+   "display_name": "Frames Per Second",
+   "options": [
+    {
+     "name": "24",
+     "value": "p24"
+    },
+    {
+     "name": "25",
+     "value": "p25"
+    },
+    {
+     "name": "30",
+     "value": "p30"
+    },
+    {
+     "name": "50",
+     "value": "p50"
+    },
+    {
+     "name": "60",
+     "value": "p60"
+    },
+    {
+     "name": "100",
+     "value": "p100"
+    },
+    {
+     "name": "120",
+     "value": "p120"
+    },
+    {
+     "name": "200",
+     "value": "p200"
+    },
+    {
+     "name": "240",
+     "value": "p240"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "fov",
+   "id": 4,
+   "display_name": "Field of View",
+   "options": [
+    {
+     "name": "Narrow",
+     "value": "fN"
+    },
+    {
+     "name": "Medium",
+     "value": "fM"
+    },
+    {
+     "name": "Wide",
+     "value": "fW"
+    },
+    {
+     "name": "Linear",
+     "value": "fL"
+    },
+    {
+     "name": "Superview",
+     "value": "fS"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "ev",
+   "id": 5,
+   "display_name": "Exposure Compensation",
+   "options": [
+    {
+     "name": "0",
+     "value": "x0"
+    },
+    {
+     "name": "-0.5",
+     "value": "x-.5"
+    },
+    {
+     "name": "+0.5",
+     "value": "x.5"
+    },
+    {
+     "name": "-1",
+     "value": "x-1"
+    },
+    {
+     "name": "+1",
+     "value": "x1"
+    },
+    {
+     "name": "-2",
+     "value": "x-2"
+    },
+    {
+     "name": "+2",
+     "value": "x2"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "iso",
+   "id": 6,
+   "display_name": "ISO Min/Max",
+   "options": [
+    {
+     "name": "100/100",
+     "value": "i1M1"
+    },
+    {
+     "name": "400/100",
+     "value": "i4M1"
+    },
+    {
+     "name": "1600/200",
+     "value": "i16M2"
+    },
+    {
+     "name": "6400/1600",
+     "value": "i64M16"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "wb",
+   "id": 7,
+   "display_name": "White Balance",
+   "options": [
+    {
+     "name": "Auto",
+     "value": "wA"
+    },
+    {
+     "name": "2300K",
+     "value": "w23"
+    },
+    {
+     "name": "5500K",
+     "value": "w55"
+    },
+    {
+     "name": "6500K",
+     "value": "w65"
+    },
+    {
+     "name": "Native",
+     "value": "wN"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "color",
+   "id": 8,
+   "display_name": "Color",
+   "options": [
+    {
+     "name": "Vibrant",
+     "value": "cG"
+    },
+    {
+     "name": "Flat",
+     "value": "cF"
+    },
+    {
+     "name": "Natural",
+     "value": "cN"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "bitrate",
+   "id": 9,
+   "display_name": "Bitrate",
+   "options": [
+    {
+     "name": "Standard",
+     "value": "b0"
+    },
+    {
+     "name": "High",
+     "value": "b1"
+    }
+   ]
+  },
+  {
+   "mode": "video",
+   "path": "eis",
+   "id": 10,
+   "display_name": "Hypersmooth",
+   "options": [
+    {
+     "name": "Off",
+     "value": "e0"
+    },
+    {
+     "name": "On",
+     "value": "e1"
+    },
+    {
+     "name": "High",
+     "value": "e2"
+    },
+    {
+     "name": "Boost",
+     "value": "e3"
+    },
+    {
+     "name": "Auto",
+     "value": "e4"
+    }
+   ]
+  },
+  {
+   "mode": "setup",
+   "path": "action",
+   "id": 11,
+   "display_name": "Action",
+   "options": [
+    {
+     "name": "Start",
+     "value": "!S"
+    },
+    {
+     "name": "End",
+     "value": "!E"
+    },
+    {
+     "name": "Repeat",
+     "value": "!R"
+    }
+   ]
+  }
+ ]
+}
