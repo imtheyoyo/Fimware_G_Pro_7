@@ -30,12 +30,13 @@ jobs:
           echo "=== Build ===" && ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log || true
           echo "=== APK search ===" && find . -name "*.apk" -ls 2>/dev/null || echo "AUCUN APK"
           echo "=== Outputs tree ===" && ls -laR app/build/outputs/ 2>/dev/null | head -50 || echo "pas de outputs"
-      - name: Upload build log on failure
-        if: failure()
+          echo "=== Build log tail ===" && tail -30 build.log 2>/dev/null || echo "pas de log"
+      - name: Upload build log
         uses: actions/upload-artifact@v4
         with:
           name: android-build-log
           path: android/build.log
+          if-no-files-found: warn
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
