@@ -63,7 +63,31 @@ struct App {
     diff_v2_only: usize,
     diff_v3_only: usize,
 
+    // --- Presets ---
+    presets: Vec<Preset>,
+    selected_preset: Option<usize>,
+
+    // --- UI ---
+    current_tab: Tab,
+
     status: String,
+}
+
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+struct Preset {
+    name: String,
+    mode: String,
+    res: String,
+    fps: String,
+    ev: String,
+    extras: String,
+}
+
+#[derive(PartialEq, Clone, Copy)]
+enum Tab {
+    Payload,
+    Catalog,
+    Presets,
 }
 
 impl Default for App {
@@ -87,6 +111,9 @@ impl Default for App {
             diff_commun: commun,
             diff_v2_only: v2o,
             diff_v3_only: v3o,
+            presets: load_presets(),
+            selected_preset: None,
+            current_tab: Tab::Payload,
             status: "Prêt.".into(),
         }
     }
@@ -122,6 +149,29 @@ fn catalog_stats() -> (usize, usize, usize, usize, usize) {
         Err(_) => (0, 0, 0, 0, 0),
     }
 }
+
+/// Charges les presets depuis datas\presets.json.
+fn load_presets() -> Vec<Preset> {
+    let path = datas_dir().join("presets.json");
+    if let Ok(content) = std::fs::read_to_string(&path) {
+        serde_json::from_str(&content).unwrap_or_default()
+    } else {
+        Vec::new()
+    }
+}
+
+/// Sauvegarde les presets dans datas\presets.json.
+fn save_presets(presets: &[Preset]) {
+    let path = datas_dir().join("presets.json");
+    if let Ok(json) = serde_json::to_string_pretty(presets) {
+        let _ = std::fs::write(&path, json);
+    }
+}
+
+/// Options de paramètres courantes (mode, résolution, FPS).
+const MODE_OPTIONS: &[&str] = &["V", "P", "T", "TW", "TV", "NV", "NP"];
+const RES_OPTIONS: &[&str] = &["4", "4T", "4K", "27", "2.7K", "1080", "960", "720", "WIDE"];
+const FPS_OPTIONS: &[&str] = &["24", "25", "30", "50", "60", "100", "120", "200", "240"];
 
 impl App {
     /// Reconstruit le payload à partir des champs, régénère le QR et sa texture.
@@ -311,113 +361,186 @@ impl eframe::App for App {
         });
 
         egui::CentralPanel::default().show(ui, |ui| {
-            egui::MenuBar::new().ui(ui, |ui| {
-                ui.menu_button("Fichier", |ui| {
-                    if ui.button("Enregistrer le QR (SVG)").clicked() {
-                        self.save_qr_svg();
+            // --- Onglets ---
+            ui.horizontal(|ui| {
+                ui.selectable_value(&mut self.current_tab, Tab::Payload, "Payload");
+                ui.selectable_value(&mut self.current_tab, Tab::Catalog, "Catalogue");
+                ui.selectable_value(&mut self.current_tab, Tab::Presets, "Presets");
+            });
+            ui.separator();
+
+            match self.current_tab {
+                Tab::Payload => self.ui_payload_tab(ui, &ctx),
+                Tab::Catalog => self.ui_catalog_tab(ui),
+                Tab::Presets => self.ui_presets_tab(ui, &ctx),
+            }
+        });
+    }
+}
+
+impl App {
+    fn ui_payload_tab(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        ui.columns(2, |cols| {
+            // --- Colonne gauche : formulaire ---
+            cols[0].vertical(|ui| {
+                ui.heading("Composer un payload");
+                ui.horizontal(|ui| {
+                    ui.label("Mode");
+                    egui::ComboBox::from_id_salt("mode_combo")
+                        .selected_text(&self.mode)
+                        .show_ui(ui, |ui| {
+                            for opt in MODE_OPTIONS {
+                                ui.selectable_value(&mut self.mode, opt.to_string(), *opt);
+                            }
+                        });
+                    ui.label("Rés.");
+                    egui::ComboBox::from_id_salt("res_combo")
+                        .selected_text(&self.res)
+                        .show_ui(ui, |ui| {
+                            for opt in RES_OPTIONS {
+                                ui.selectable_value(&mut self.res, opt.to_string(), *opt);
+                            }
+                        });
+                });
+                ui.horizontal(|ui| {
+                    ui.label("FPS");
+                    egui::ComboBox::from_id_salt("fps_combo")
+                        .selected_text(&self.fps)
+                        .show_ui(ui, |ui| {
+                            for opt in FPS_OPTIONS {
+                                ui.selectable_value(&mut self.fps, opt.to_string(), *opt);
+                            }
+                        });
+                    ui.label("EV");
+                    ui.text_edit_singleline(&mut self.ev);
+                });
+                ui.horizontal(|ui| {
+                    ui.label("Extras (1 par ligne)");
+                });
+                let mut extras = self.extras.clone();
+                if ui.text_edit_multiline(&mut extras).changed() {
+                    self.extras = extras;
+                }
+                ui.separator();
+                if ui.button("Générer le QR").clicked() {
+                    self.rebuild(ctx);
+                }
+                if !self.last_error.is_empty() {
+                    ui.colored_label(egui::Color32::RED, &self.last_error);
+                }
+                ui.separator();
+                ui.heading("Payload");
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.payload.as_str())
+                        .desired_rows(2)
+                        .lock_focus(true),
+                );
+                ui.horizontal(|ui| {
+                    if ui.button("Copier").clicked() {
+                        ui.ctx().copy_text(self.payload.clone());
+                        self.status = "Payload copié".into();
                     }
-                    if ui.button("Enregistrer le QR (PNG)").clicked() {
-                        self.save_qr_png();
-                    }
-                    ui.separator();
-                    if ui.button("Quitter").clicked() {
-                        ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+                    if ui.button("Sauvegarder comme preset").clicked() {
+                        self.save_current_as_preset();
                     }
                 });
             });
 
-            ui.columns(2, |cols| {
-                // --- Colonne gauche : formulaire ---
-                cols[0].vertical(|ui| {
-                    ui.heading("Composer un payload");
-                    ui.horizontal(|ui| {
-                        ui.label("Mode");
-                        ui.text_edit_singleline(&mut self.mode).on_hover_text("V, P, T, TW…");
-                        ui.label("Rés.");
-                        ui.text_edit_singleline(&mut self.res).on_hover_text("4, 4T, 1080…");
-                    });
-                    ui.horizontal(|ui| {
-                        ui.label("FPS");
-                        ui.text_edit_singleline(&mut self.fps);
-                        ui.label("EV");
-                        ui.text_edit_singleline(&mut self.ev);
-                    });
-                    ui.horizontal(|ui| {
-                        ui.label("Extras (1 par ligne)");
-                    });
-                    let mut extras = self.extras.clone();
-                    if ui.text_edit_multiline(&mut extras).changed() {
-                        self.extras = extras;
+            // --- Colonne droite : QR ---
+            cols[1].vertical(|ui| {
+                ui.heading("QR Code");
+                if let Some(tex) = &self.qr_texture {
+                    ui.add(egui::Image::from_texture(tex).max_size(ui.available_size()));
+                } else {
+                    ui.label("(cliquer « Générer le QR »)");
+                }
+                ui.horizontal(|ui| {
+                    if ui.button("Enregistrer SVG").clicked() {
+                        self.save_qr_svg();
                     }
-                    ui.separator();
-                    if ui.button("Générer le QR").clicked() {
-                        self.rebuild(&ctx);
+                    if ui.button("Enregistrer PNG").clicked() {
+                        self.save_qr_png();
                     }
-                    if !self.last_error.is_empty() {
-                        ui.colored_label(egui::Color32::RED, &self.last_error);
-                    }
-                    ui.separator();
-                    ui.heading("Payload");
-                    ui.add(
-                        egui::TextEdit::multiline(&mut self.payload.as_str())
-                            .desired_rows(2)
-                            .lock_focus(true),
-                    );
-                    ui.horizontal(|ui| {
-                        if ui.button("Copier").clicked() {
-                            ui.ctx().copy_text(self.payload.clone());
-                            self.status = "Payload copié".into();
-                        }
-                    });
-                });
-
-                // --- Colonne droite : QR + catalogue ---
-                cols[1].vertical(|ui| {
-                    ui.heading("QR Code");
-                    if let Some(tex) = &self.qr_texture {
-                        ui.add(egui::Image::from_texture(tex).max_size(ui.available_size()));
-                    } else {
-                        ui.label("(cliquer « Générer le QR »)");
-                    }
-                    ui.horizontal(|ui| {
-                        if ui.button("Enregistrer SVG").clicked() {
-                            self.save_qr_svg();
-                        }
-                        if ui.button("Enregistrer PNG").clicked() {
-                            self.save_qr_png();
-                        }
-                    });
-                    ui.separator();
-                    ui.heading("Catalogue");
-                    ui.horizontal(|ui| {
-                        ui.label("Filtre");
-                        ui.text_edit_singleline(&mut self.catalog_filter);
-                        if ui.button("Recharger").clicked() {
-                            self.reload_catalog();
-                        }
-                    });
-                    egui::ScrollArea::vertical()
-                        .id_salt("cat")
-                        .max_height(260.0)
-                        .show(ui, |ui| {
-                            egui::Grid::new("cat_grid").striped(true).show(ui, |ui| {
-                                for (mode, path, id, name) in self.catalog_rows.clone() {
-                                    ui.monospace(mode);
-                                    ui.monospace(path);
-                                    ui.monospace(id.to_string());
-                                    ui.label(name);
-                                    ui.end_row();
-                                }
-                            });
-                        });
-                    ui.separator();
-                    ui.label(format!(
-                        "Dual : v2 {} | v3 {} settings | {} communs, {} v2-only, {} v3-only",
-                        self.dual_v2, self.dual_v3, self.diff_commun, self.diff_v2_only, self.diff_v3_only
-                    ));
                 });
             });
         });
+    }
+
+    fn ui_catalog_tab(&mut self, ui: &mut egui::Ui) {
+        ui.heading("Catalogue des paramètres");
+        ui.horizontal(|ui| {
+            ui.label("Filtre");
+            ui.text_edit_singleline(&mut self.catalog_filter);
+            if ui.button("Recharger").clicked() {
+                self.reload_catalog();
+            }
+        });
+        egui::ScrollArea::vertical()
+            .id_salt("cat")
+            .max_height(400.0)
+            .show(ui, |ui| {
+                egui::Grid::new("cat_grid").striped(true).show(ui, |ui| {
+                    for (mode, path, id, name) in self.catalog_rows.clone() {
+                        ui.monospace(mode);
+                        ui.monospace(path);
+                        ui.monospace(id.to_string());
+                        ui.label(name);
+                        ui.end_row();
+                    }
+                });
+            });
+        ui.separator();
+        ui.label(format!(
+            "Dual : v2 {} | v3 {} settings | {} communs, {} v2-only, {} v3-only",
+            self.dual_v2, self.dual_v3, self.diff_commun, self.diff_v2_only, self.diff_v3_only
+        ));
+    }
+
+    fn ui_presets_tab(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        ui.heading("Presets sauvegardés");
+        if self.presets.is_empty() {
+            ui.label("Aucun preset. Utilisez « Sauvegarder comme preset » dans l'onglet Payload.");
+        } else {
+            for (i, preset) in self.presets.clone().into_iter().enumerate() {
+                ui.horizontal(|ui| {
+                    if ui.selectable_label(self.selected_preset == Some(i), &preset.name).clicked() {
+                        self.selected_preset = Some(i);
+                        self.mode = preset.mode;
+                        self.res = preset.res;
+                        self.fps = preset.fps;
+                        self.ev = preset.ev;
+                        self.extras = preset.extras;
+                        self.rebuild(ctx);
+                        self.status = format!("Preset « {} » chargé", preset.name);
+                    }
+                    if ui.button("🗑").clicked() {
+                        self.delete_preset(i);
+                    }
+                });
+            }
+        }
+    }
+
+    fn save_current_as_preset(&mut self) {
+        let name = format!("Preset {}", self.presets.len() + 1);
+        self.presets.push(Preset {
+            name,
+            mode: self.mode.clone(),
+            res: self.res.clone(),
+            fps: self.fps.clone(),
+            ev: self.ev.clone(),
+            extras: self.extras.clone(),
+        });
+        save_presets(&self.presets);
+        self.status = "Preset sauvegardé".into();
+    }
+
+    fn delete_preset(&mut self, idx: usize) {
+        if idx < self.presets.len() {
+            self.presets.remove(idx);
+            save_presets(&self.presets);
+            self.status = "Preset supprimé".into();
+        }
     }
 }
 
