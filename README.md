@@ -1,26 +1,28 @@
 # gopro_labs_qr
 
 Générateur de QR Codes GoPro Labs pour la HERO7 Black (firmware 1.90.71).
+**Un seul fichier source : `src/main.rs`** (logique métier + GUI + CLI).
 
-## Usage CLI
-
-```
-gopro_labs_qr list                                        # liste le catalogue
-gopro_labs_qr raw "<contenu>" sortie.svg                    # QR d'un payload brut
-gopro_labs_qr make --mode V --res 4 --fps 60 --ev -0.5      # payload composé + QR SVG
-gopro_labs_qr diff                                           # compare v2.0 vs v3.0
-```
-
-## Interface graphique (Windows)
-
-Le sous-crate `gui/` fournit une fenêtre eframe/egui :
+## Usage
 
 ```
-cd gui && cargo run --release        # ou : cargo build --release --manifest-path gui/Cargo.toml
+gopro_labs_qr                                        # interface graphique
+gopro_labs_qr list                                     # liste le catalogue
+gopro_labs_qr raw "<contenu>" sortie.svg               # QR d'un payload brut
+gopro_labs_qr make --mode V --res 4 --fps 60 --ev -0.5 # payload composé + QR SVG
+gopro_labs_qr diff                                      # compare v2.0 vs v3.0
 ```
 
-Fonctionnalités : composition de payload (mode/résolution/fps/EV/extras),
-rendu QR en temps réel, export SVG/PNG, exploration du catalogue avec filtre.
+## Interface graphique
+
+Une fenêtre eframe/egui (backend glow/OpenGL, compatible Windows) :
+composition de payload (mode/résolution/fps/EV/extras avec descriptions),
+validation des combinaisons supportées par la HERO7 Black (ex. pas de 4K@240fps),
+rendu QR en temps réel, export SVG/PNG, presets sauvegardés, exploration du
+catalogue avec filtre, résumé synthétique des choix.
+
+**Version portable** : tout (journal, presets, état, QR exportés) est écrit dans
+le sous-dossier `datas\` à côté de l'exécutable. Rien n'est écrit ailleurs.
 
 Le format des commandes Labs suit la documentation officielle :
 https://gopro.github.io/labs/control/tech (chaîne ASCII unique, sans
@@ -32,9 +34,8 @@ délimiteur, ordre séquentiel : `mVr4p60x-.5` = vidéo 4K 60fps EV -0.5).
 ## Build
 
 ```
-cargo build --release    # binaire target/release/gopro_labs_qr
-cargo test --release      # 4 tests unitaires
-cd gui && cargo build --release   # binaire gui/target/release/gopro_labs_qr_gui
+cargo build --release    # binaire unique target/release/gopro_labs_qr.exe
+cargo test --release      # 7 tests (4 labs + 3 intégration)
 ```
 
 ## Données
