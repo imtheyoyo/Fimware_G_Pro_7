@@ -25,7 +25,15 @@ jobs:
           packages: 'platform-tools'
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+          echo "=== exit code: $? ==="
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-log
+          path: android/build.log
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
