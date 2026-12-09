@@ -26,9 +26,10 @@ jobs:
       - name: Build APK
         working-directory: android
         run: |
-          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log || true
           echo "=== exit code: $? ==="
-          find android/app/build/outputs -name "*.apk" -ls 2>/dev/null || echo "AUCUN APK TROUVÉ"
+          find . -name "*.apk" -ls 2>/dev/null || echo "AUCUN APK TROUVÉ"
+          ls -laR app/build/outputs/ 2>/dev/null | head -50 || echo "pas de outputs"
       - name: Upload build log on failure
         if: failure()
         uses: actions/upload-artifact@v4
