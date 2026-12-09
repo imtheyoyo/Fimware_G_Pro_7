@@ -174,6 +174,67 @@ struct OptionDesc {
     desc: &'static str,
 }
 
+/// Contraintes matérielles HERO7 Black : résolutions, FPS max, combos valides.
+struct CameraConstraints {
+    /// Résolutions disponibles avec FPS max associé.
+    resolutions: Vec<(&'static str, u32)>,
+    /// FPS disponibles par résolution (valeurs NTSC).
+    fps_by_res: std::collections::HashMap<&'static str, Vec<u32>>,
+}
+
+impl CameraConstraints {
+    fn hero7_black() -> Self {
+        let mut fps_by_res = std::collections::HashMap::new();
+        fps_by_res.insert("4", vec![24, 25, 30, 50, 60]);
+        fps_by_res.insert("4T", vec![24, 25, 30]);
+        fps_by_res.insert("27", vec![24, 25, 30, 50, 60, 100, 120]);
+        fps_by_res.insert("1080", vec![24, 25, 30, 50, 60, 100, 120, 200, 240]);
+        fps_by_res.insert("960", vec![100, 120, 200, 240]);
+        fps_by_res.insert("720", vec![60, 200, 240]);
+
+        Self {
+            resolutions: vec![
+                ("4", 60),
+                ("4T", 30),
+                ("27", 120),
+                ("1080", 240),
+                ("960", 240),
+                ("720", 240),
+            ],
+            fps_by_res,
+        }
+    }
+
+    /// Vérifie qu'une combinaison résolution/FPS est supportée par la HERO7 Black.
+    fn is_valid_combo(&self, res: &str, fps: u32) -> bool {
+        self.fps_by_res
+            .get(res)
+            .map(|fps_list| fps_list.contains(&fps))
+            .unwrap_or(false)
+    }
+
+    /// Retourne les FPS disponibles pour une résolution donnée.
+    fn available_fps(&self, res: &str) -> Vec<u32> {
+        self.fps_by_res.get(res).cloned().unwrap_or_default()
+    }
+
+    /// Retourne un message d'erreur si la combinaison est invalide.
+    fn validate(&self, res: &str, fps: u32) -> Option<String> {
+        if self.is_valid_combo(res, fps) {
+            return None;
+        }
+        let available = self.available_fps(res);
+        Some(format!(
+            "La HERO7 Black ne supporte pas {fps} fps en résolution {res}. FPS disponibles : {}",
+            available
+                .iter()
+                .map(|f| f.to_string())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ))
+    }
+}
+
 const MODE_OPTIONS: &[OptionDesc] = &[
     OptionDesc { value: "V", desc: "Vidéo — mode standard" },
     OptionDesc { value: "P", desc: "Photo — mode photo" },
@@ -185,14 +246,12 @@ const MODE_OPTIONS: &[OptionDesc] = &[
 ];
 
 const RES_OPTIONS: &[OptionDesc] = &[
-    OptionDesc { value: "4", desc: "4K 16:9 (3840×2160)" },
-    OptionDesc { value: "4T", desc: "4K 4:3 Tall (3840×2880 approx.)" },
-    OptionDesc { value: "4K", desc: "4K (alias de r4)" },
-    OptionDesc { value: "27", desc: "2.7K 16:9 (2704×1520)" },
-    OptionDesc { value: "2.7K", desc: "2.7K (alias de r27)" },
-    OptionDesc { value: "1080", desc: "HD 1080p 16:9 (1920×1080)" },
-    OptionDesc { value: "960", desc: "960p (plus lent, plus grand angle)" },
-    OptionDesc { value: "720", desc: "HD 720p 16:9 (1280×720)" },
+    OptionDesc { value: "4", desc: "4K 16:9 (3840×2160) — max 60 fps" },
+    OptionDesc { value: "4T", desc: "4K 4:3 Tall (3840×2880 approx.) — max 30 fps" },
+    OptionDesc { value: "27", desc: "2.7K 16:9 (2704×1520) — max 120 fps" },
+    OptionDesc { value: "1080", desc: "HD 1080p 16:9 (1920×1080) — max 240 fps" },
+    OptionDesc { value: "960", desc: "960p 4:3 (1280×960) — max 240 fps" },
+    OptionDesc { value: "720", desc: "HD 720p 16:9 (1280×720) — max 240 fps" },
     OptionDesc { value: "WIDE", desc: "Champ de vision large (FOV élargi)" },
 ];
 
@@ -229,6 +288,17 @@ impl App {
     fn rebuild(&mut self, ctx: &egui::Context) {
         let fps: u32 = self.fps.trim().parse().unwrap_or(0);
         let ev: f32 = self.ev.trim().parse().unwrap_or(0.0);
+
+        // Validation des contraintes matérielles HERO7 Black
+        let constraints = CameraConstraints::hero7_black();
+        if fps > 0 {
+            if let Some(err) = constraints.validate(self.res.trim(), fps) {
+                self.last_error = err;
+                self.status = "Combinaison invalide".into();
+                return;
+            }
+        }
+
         let mut chain = Payload::new()
             .mode(self.mode.trim())
             .and_then(|p| p.resolution(self.res.trim()));
