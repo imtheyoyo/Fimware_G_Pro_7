@@ -168,10 +168,61 @@ fn save_presets(presets: &[Preset]) {
     }
 }
 
-/// Options de paramètres courantes (mode, résolution, FPS).
-const MODE_OPTIONS: &[&str] = &["V", "P", "T", "TW", "TV", "NV", "NP"];
-const RES_OPTIONS: &[&str] = &["4", "4T", "4K", "27", "2.7K", "1080", "960", "720", "WIDE"];
-const FPS_OPTIONS: &[&str] = &["24", "25", "30", "50", "60", "100", "120", "200", "240"];
+/// Options de paramètres avec descriptions (mode, résolution, FPS).
+struct OptionDesc {
+    value: &'static str,
+    desc: &'static str,
+}
+
+const MODE_OPTIONS: &[OptionDesc] = &[
+    OptionDesc { value: "V", desc: "Vidéo — mode standard" },
+    OptionDesc { value: "P", desc: "Photo — mode photo" },
+    OptionDesc { value: "T", desc: "TimeWarp vidéo" },
+    OptionDesc { value: "TW", desc: "TimeWarp (alias)" },
+    OptionDesc { value: "TV", desc: "TimeWarp vidéo (alias TW)" },
+    OptionDesc { value: "NV", desc: "NightLapse vidéo" },
+    OptionDesc { value: "NP", desc: "NightLapse photo" },
+];
+
+const RES_OPTIONS: &[OptionDesc] = &[
+    OptionDesc { value: "4", desc: "4K 16:9 (3840×2160)" },
+    OptionDesc { value: "4T", desc: "4K 4:3 Tall (3840×2880 approx.)" },
+    OptionDesc { value: "4K", desc: "4K (alias de r4)" },
+    OptionDesc { value: "27", desc: "2.7K 16:9 (2704×1520)" },
+    OptionDesc { value: "2.7K", desc: "2.7K (alias de r27)" },
+    OptionDesc { value: "1080", desc: "HD 1080p 16:9 (1920×1080)" },
+    OptionDesc { value: "960", desc: "960p (plus lent, plus grand angle)" },
+    OptionDesc { value: "720", desc: "HD 720p 16:9 (1280×720)" },
+    OptionDesc { value: "WIDE", desc: "Champ de vision large (FOV élargi)" },
+];
+
+const FPS_OPTIONS: &[OptionDesc] = &[
+    OptionDesc { value: "24", desc: "24 ips — cinématique" },
+    OptionDesc { value: "25", desc: "25 ips — PAL" },
+    OptionDesc { value: "30", desc: "30 ips — standard" },
+    OptionDesc { value: "50", desc: "50 ips — fluide" },
+    OptionDesc { value: "60", desc: "60 ips — très fluide" },
+    OptionDesc { value: "100", desc: "100 ips — slow motion léger" },
+    OptionDesc { value: "120", desc: "120 ips — slow motion" },
+    OptionDesc { value: "200", desc: "200 ips — slow motion marqué" },
+    OptionDesc { value: "240", desc: "240 ips — slow motion extrême" },
+];
+
+/// Description d'un paramètre EV (saisie libre, aide contextuelle).
+fn ev_desc(ev: &str) -> &'static str {
+    match ev.trim() {
+        "0" => "EV 0 (par défaut)",
+        "-0.5" => "EV -0.5 (sous-exposé d'un demi-clic)",
+        "0.5" | ".5" => "EV +0.5 (surexposé d'un demi-clic)",
+        "-1" => "EV -1.0",
+        "1" => "EV +1.0",
+        "-1.5" => "EV -1.5",
+        "1.5" => "EV +1.5",
+        "-2" => "EV -2.0",
+        "2" => "EV +2.0",
+        _ => "EV personnalisé (saisie libre : -2 à +2, ou plus selon modèle)",
+    }
+}
 
 impl App {
     /// Reconstruit le payload à partir des champs, régénère le QR et sa texture.
@@ -390,7 +441,7 @@ impl App {
                         .selected_text(&self.mode)
                         .show_ui(ui, |ui| {
                             for opt in MODE_OPTIONS {
-                                ui.selectable_value(&mut self.mode, opt.to_string(), *opt);
+                                ui.selectable_value(&mut self.mode, opt.value.to_string(), format!("{} — {}", opt.value, opt.desc));
                             }
                         });
                     ui.label("Rés.");
@@ -398,7 +449,7 @@ impl App {
                         .selected_text(&self.res)
                         .show_ui(ui, |ui| {
                             for opt in RES_OPTIONS {
-                                ui.selectable_value(&mut self.res, opt.to_string(), *opt);
+                                ui.selectable_value(&mut self.res, opt.value.to_string(), format!("{} — {}", opt.value, opt.desc));
                             }
                         });
                 });
@@ -408,11 +459,12 @@ impl App {
                         .selected_text(&self.fps)
                         .show_ui(ui, |ui| {
                             for opt in FPS_OPTIONS {
-                                ui.selectable_value(&mut self.fps, opt.to_string(), *opt);
+                                ui.selectable_value(&mut self.fps, opt.value.to_string(), format!("{} — {}", opt.value, opt.desc));
                             }
                         });
                     ui.label("EV");
                     ui.text_edit_singleline(&mut self.ev);
+                    ui.label(ev_desc(&self.ev));
                 });
                 ui.horizontal(|ui| {
                     ui.label("Extras (1 par ligne)");
@@ -421,6 +473,8 @@ impl App {
                 if ui.text_edit_multiline(&mut extras).changed() {
                     self.extras = extras;
                 }
+                ui.separator();
+                self.ui_summary(ui);
                 ui.separator();
                 if ui.button("Générer le QR").clicked() {
                     self.rebuild(ctx);
@@ -541,6 +595,55 @@ impl App {
             save_presets(&self.presets);
             self.status = "Preset supprimé".into();
         }
+    }
+
+    /// Résumé synthétique des paramètres sélectionnés et de leurs effets.
+    fn ui_summary(&self, ui: &mut egui::Ui) {
+        ui.heading("Résumé des choix");
+        ui.group(|ui| {
+            ui.vertical(|ui| {
+                // Mode
+                let mode_desc = MODE_OPTIONS
+                    .iter()
+                    .find(|o| o.value == self.mode.trim())
+                    .map(|o| o.desc)
+                    .unwrap_or("mode inconnu");
+                ui.label(format!("Mode : {} — {}", self.mode.trim(), mode_desc));
+
+                // Résolution
+                let res_desc = RES_OPTIONS
+                    .iter()
+                    .find(|o| o.value == self.res.trim())
+                    .map(|o| o.desc)
+                    .unwrap_or("résolution personnalisée");
+                ui.label(format!("Résolution : {} — {}", self.res.trim(), res_desc));
+
+                // FPS
+                let fps_desc = FPS_OPTIONS
+                    .iter()
+                    .find(|o| o.value == self.fps.trim())
+                    .map(|o| o.desc)
+                    .unwrap_or("FPS personnalisé");
+                ui.label(format!("FPS : {} — {}", self.fps.trim(), fps_desc));
+
+                // EV
+                ui.label(format!("EV : {}", ev_desc(&self.ev)));
+
+                // Extras
+                let extras_count = self.extras.lines().filter(|l| !l.trim().is_empty()).count();
+                if extras_count > 0 {
+                    ui.label(format!("Extras : {} commande(s) brute(s)", extras_count));
+                } else {
+                    ui.label("Extras : aucun");
+                }
+
+                // Payload final
+                if !self.payload.is_empty() {
+                    ui.separator();
+                    ui.label(format!("Payload : {}", self.payload));
+                }
+            });
+        });
     }
 }
 
