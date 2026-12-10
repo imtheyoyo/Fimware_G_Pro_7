@@ -32,9 +32,35 @@ class PayloadFragment : Fragment() {
     private lateinit var saveSvgBtn: Button
     private lateinit var savePngBtn: Button
 
-    private val modes = listOf("V", "P", "T", "TW", "TV", "NV", "NP")
-    private val resolutions = listOf("4", "4T", "27", "1080", "960", "720", "WIDE")
-    private val fpsOptions = listOf("24", "25", "30", "50", "60", "100", "120", "200", "240")
+    private val modes = listOf(
+        "V" to "Vidéo — mode standard",
+        "P" to "Photo — mode photo",
+        "T" to "TimeWarp vidéo",
+        "TW" to "TimeWarp (alias)",
+        "TV" to "TimeWarp vidéo (alias TW)",
+        "NV" to "NightLapse vidéo",
+        "NP" to "NightLapse photo"
+    )
+    private val resolutions = listOf(
+        "4" to "4K 16:9 (3840×2160) — max 60 fps",
+        "4T" to "4K 4:3 Tall (3840×2880 approx.) — max 30 fps",
+        "27" to "2.7K 16:9 (2704×1520) — max 120 fps",
+        "1080" to "HD 1080p 16:9 (1920×1080) — max 240 fps",
+        "960" to "960p 4:3 (1280×960) — max 240 fps",
+        "720" to "HD 720p 16:9 (1280×720) — max 240 fps",
+        "WIDE" to "Champ de vision large (FOV élargi)"
+    )
+    private val fpsOptions = listOf(
+        "24" to "24 ips — cinématique",
+        "25" to "25 ips — PAL",
+        "30" to "30 ips — standard",
+        "50" to "50 ips — fluide",
+        "60" to "60 ips — très fluide",
+        "100" to "100 ips — slow motion léger",
+        "120" to "120 ips — slow motion",
+        "200" to "200 ips — slow motion marqué",
+        "240" to "240 ips — slow motion extrême"
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -66,18 +92,19 @@ class PayloadFragment : Fragment() {
     }
 
     private fun setupSpinners() {
-        val modeAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, modes)
+        // Format : "value — description" comme dans la version Windows
+        val modeAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, modes.map { "${it.first} — ${it.second}" })
         modeSpinner.adapter = modeAdapter
-        val resAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, resolutions)
+        val resAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, resolutions.map { "${it.first} — ${it.second}" })
         resSpinner.adapter = resAdapter
-        val fpsAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, fpsOptions)
+        val fpsAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, fpsOptions.map { "${it.first} — ${it.second}" })
         fpsSpinner.adapter = fpsAdapter
     }
 
     private fun generateQr() {
-        val mode = modes[modeSpinner.selectedItemPosition]
-        val res = resolutions[resSpinner.selectedItemPosition]
-        val fpsStr = fpsOptions[fpsSpinner.selectedItemPosition]
+        val mode = modes[modeSpinner.selectedItemPosition].first
+        val res = resolutions[resSpinner.selectedItemPosition].first
+        val fpsStr = fpsOptions[fpsSpinner.selectedItemPosition].first
         val evStr = evInput.text.toString().trim()
         val extrasStr = extrasInput.text.toString().trim()
 
