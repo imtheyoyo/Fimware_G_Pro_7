@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.imtheyoyo.goprolabsqr.app-debug-38:/layout_fragment_presets.xml.flat",
+        "source": "com.imtheyoyo.goprolabsqr.app-main-40:/layout/fragment_presets.xml"
+    },
+    {
+        "merged": "com.imtheyoyo.goprolabsqr.app-debug-38:/layout_fragment_payload.xml.flat",
+        "source": "com.imtheyoyo.goprolabsqr.app-main-40:/layout/fragment_payload.xml"
+    },
+    {
+        "merged": "com.imtheyoyo.goprolabsqr.app-debug-38:/layout_fragment_catalog.xml.flat",
+        "source": "com.imtheyoyo.goprolabsqr.app-main-40:/layout/fragment_catalog.xml"
+    },
+    {
+        "merged": "com.imtheyoyo.goprolabsqr.app-debug-38:/layout_activity_main.xml.flat",
+        "source": "com.imtheyoyo.goprolabsqr.app-main-40:/layout/activity_main.xml"
+    }
+]

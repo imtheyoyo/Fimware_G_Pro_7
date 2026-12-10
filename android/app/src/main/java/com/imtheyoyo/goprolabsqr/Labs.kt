@@ -17,7 +17,8 @@ import android.graphics.Color
 object Labs {
 
     /** Payload Labs fluide : enchaîne les commandes dans l'ordre. */
-    class Payload private val parts = mutableListOf<String>() {
+    class Payload {
+        private val parts: MutableList<String> = mutableListOf()
 
         fun push(s: String): Payload {
             require(s.isNotEmpty()) { "payload vide" }

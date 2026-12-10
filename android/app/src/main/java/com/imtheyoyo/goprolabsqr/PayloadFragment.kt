@@ -95,7 +95,8 @@ class PayloadFragment : Fragment() {
         val ev = evStr.toDoubleOrNull() ?: 0.0
         val payload = try {
             val p = Labs.Payload()
-            p.mode(mode).resolution(res)
+            p.mode(mode)
+            p.resolution(res)
             if (fps > 0) p.fps(fps)
             if (ev != 0.0) p.ev(ev)
             // Extras (1 par ligne)

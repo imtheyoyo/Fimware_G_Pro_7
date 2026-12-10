@@ -22,7 +22,7 @@ class PresetsFragment : Fragment() {
 
     private lateinit var listView: ListView
     private lateinit var emptyText: TextView
-    private lateinit var presets: MutableList<Preset> = mutableListOf()
+    private val presets: MutableList<Preset> = mutableListOf()
 
     data class Preset(
         val name: String,
