@@ -26,10 +26,8 @@ jobs:
       - name: Build APK
         working-directory: android
         run: |
-          echo "=== Gradle version ===" && ./gradlew --version || true
-          echo "=== Build ===" && ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 || true
-          echo "=== APK search ===" && find . -name "*.apk" -ls || echo "AUCUN APK"
-          echo "=== Outputs tree ===" && ls -laR app/build/outputs/ | head -50 || echo "pas de outputs"
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          find . -name "*.apk" -ls
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
