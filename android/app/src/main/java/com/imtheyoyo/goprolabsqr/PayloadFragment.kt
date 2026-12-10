@@ -97,14 +97,35 @@ class PayloadFragment : Fragment() {
         modeSpinner.adapter = modeAdapter
         val resAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, resolutions.map { "${it.first} — ${it.second}" })
         resSpinner.adapter = resAdapter
-        val fpsAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, fpsOptions.map { "${it.first} — ${it.second}" })
-        fpsSpinner.adapter = fpsAdapter
+        resSpinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+                refreshFpsSpinner()
+            }
+            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+        }
+        refreshFpsSpinner()
+    }
+
+    /** FPS affichés = uniquement ceux compatibles avec la résolution choisie. */
+    private fun currentFpsOptions(): List<Pair<String, String>> {
+        val res = resolutions[resSpinner.selectedItemPosition].first
+        val allowed = Labs.CameraConstraints.availableFps(res)
+        if (allowed.isEmpty()) return fpsOptions
+        val allowedStr = allowed.map { it.toString() }.toSet()
+        return fpsOptions.filter { it.first in allowedStr }
+    }
+
+    private fun refreshFpsSpinner() {
+        val opts = currentFpsOptions()
+        fpsSpinner.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, opts.map { "${it.first} — ${it.second}" })
     }
 
     private fun generateQr() {
         val mode = modes[modeSpinner.selectedItemPosition].first
         val res = resolutions[resSpinner.selectedItemPosition].first
-        val fpsStr = fpsOptions[fpsSpinner.selectedItemPosition].first
+        // Liste filtrée par la résolution (mêmes contraintes que la caméra réelle)
+        val fpsList = currentFpsOptions()
+        val fpsStr = fpsList[fpsSpinner.selectedItemPosition.coerceIn(0, fpsList.lastIndex)].first
         val evStr = evInput.text.toString().trim()
         val extrasStr = extrasInput.text.toString().trim()
 
