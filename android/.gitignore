@@ -8,3 +8,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Artefacts de build
+android/app/build/
+android/.gradle/
+android/build/
